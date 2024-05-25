@@ -1,0 +1,33 @@
+name: Convert CI Workflow
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    - name: Clone gist
+      run: git clone ${{ secrets.GIST_URL }} gist
+      env:
+        GIST_URL: ${{ secrets.GIST_URL }}
+        GIST_PATH: ./gist
+    - name: Convert
+      run: ./gradlew clean test --tests live.lingting.subconverter.MainTest
+    - name: Upload gist
+      run: |
+        cd gist
+        git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git config --global user.name "github-actions[bot]"
+        git add .
+        git commit -m "update"
+        git push
