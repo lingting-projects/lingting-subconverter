@@ -3,9 +3,6 @@ package live.lingting.subconvertter.sub
 import live.lingting.subconvertter.Proxy
 import live.lingting.subconvertter.Rules
 import live.lingting.subconvertter.Yml
-import java.io.File
-import java.io.FileWriter
-import java.nio.file.Files
 
 /**
  * @author lingting 2024-05-25 15:06
@@ -38,17 +35,21 @@ class Clash(proxies: List<Proxy>) {
         }
 
         // 自动选择
-        val auto = buildGroup("自动选择").apply {
+        val autoName = "自动选择"
+        val auto = buildGroup(autoName).apply {
             put("proxies", ArrayList<String>().apply {
+                add("DIRECT")
                 areaGroups.forEach { add(it.value["name"] as String) }
                 ymlProxies.forEach { add(it["name"] as String) }
             })
         }
         // 默认选择
-        val default = buildGroup("默认选择").apply {
+        val defaultName = "默认选择"
+        val default = buildGroup(defaultName).apply {
             put("type", "select")
             put("proxies", ArrayList<String>().apply {
-                add(auto["name"] as String)
+                add("DIRECT")
+                add(autoName)
             })
         }
 
@@ -57,15 +58,13 @@ class Clash(proxies: List<Proxy>) {
             add(auto)
             add(default)
             addAll(areaGroups.values)
-        }.onEach {
-            val v = (it["proxies"] ?: ArrayList<String>()) as ArrayList<String>
-            v.add(0, "DIRECT")
         }
-
         yml["rules"] = ArrayList<String>().apply {
-            addAll(Rules.direct)
-            addAll(Rules.reject)
-            addAll(Rules.proxy)
+            addAll(Rules.getDirect("DIRECT"))
+            addAll(Rules.getReject("REJECT"))
+            addAll(Rules.getProxy(autoName))
+            // 未匹配到规则的走直连
+            add("MATCH,${defaultName}")
         }
     }
 
@@ -79,12 +78,8 @@ class Clash(proxies: List<Proxy>) {
         }
     }
 
-    fun write(dir: File, i: Int) {
-        val file = File(dir, "${i}_clash")
-        Files.deleteIfExists(file.toPath())
-        FileWriter(file).use {
-            Yml.dump(yml, it)
-        }
+    fun toYml(): String {
+        return Yml.dump(yml)
     }
 
 }

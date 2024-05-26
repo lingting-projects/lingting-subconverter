@@ -19,10 +19,13 @@ class MainTest {
      */
     @Test
     fun convert() {
-        val path = System.getenv("GIST_PATH")
-        assertNotNull(path)
-        log.warn("start convert: $path.")
-        val gist = Gist(File(path))
+        val username = System.getenv("GIST_USERNAME")
+        assertNotNull(username)
+        val token = System.getenv("GIST_TOKEN")
+        val id = System.getenv("GIST_ID")
+        assertNotNull(id)
+        log.warn("start convert.")
+        val gist = Gist(username,token, id)
 
         val atomic = AtomicInteger(0)
         for ((index, url) in gist.remotes().withIndex()) {
@@ -42,7 +45,7 @@ class MainTest {
             Thread.sleep(1000)
         }
 
-        log.warn("end convert: $path.")
+        log.warn("end convert.")
     }
 
 }
