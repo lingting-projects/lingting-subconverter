@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v3
       - name: Step up
         run: |
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          chmod +x ./gradlew
         env:
           GIST_ID: ${{ secrets.GIST_ID }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
