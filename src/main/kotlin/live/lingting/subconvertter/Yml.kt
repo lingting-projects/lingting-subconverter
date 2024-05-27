@@ -9,6 +9,8 @@ import java.io.Writer
  */
 object Yml {
     private fun yaml() = Yaml(DumperOptions().apply {
+        isAllowUnicode = true
+        defaultFlowStyle = DumperOptions.FlowStyle.BLOCK
         // 控制缩进空格数量
         indent = 2
         // 子级缩进配置

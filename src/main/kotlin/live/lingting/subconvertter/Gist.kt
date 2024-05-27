@@ -2,6 +2,7 @@ package live.lingting.subconvertter
 
 import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils
+import live.lingting.framework.util.StringUtils
 import live.lingting.subconvertter.sub.Clash
 import org.slf4j.LoggerFactory
 import java.net.URI
@@ -34,13 +35,20 @@ class Gist(private val username: String, private val token: String?, private val
     fun handler(i: Int, url: String) {
         log.info("[$i] start handler: $url")
         val response = client[URI(url), BodyHandlers.ofString()]
+        if (response.statusCode() != 200) {
+            log.error("[$i] response status: ${response.statusCode()}")
+            return
+        }
         log.info("[$i] response status: ${response.statusCode()}")
-        assert(response.statusCode() == 200)
         val list = Proxy.parse(response.body())
         val proxies = list.filter {
             !it.name.contains("IEPL")
         }
         val yml = Clash(proxies).toYml()
+        if (!StringUtils.hasText(yml)) {
+            log.warn("[$i] yml is empty!")
+            return
+        }
         val map = buildMap {
             put("description", "update by subconverter")
             put("files", buildMap<String, Any> {

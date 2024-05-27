@@ -14,7 +14,8 @@ class Clash(proxies: List<Proxy>) {
         yml["port"] = 7890
         yml["socks-port"] = 7891
         yml["allow-lan"] = true
-        yml["mode"] = "Rule"
+        yml["bind-address"] = "*"
+        yml["mode"] = "rule"
         yml["log-level"] = "info"
         yml["external-controller"] = ":9090"
         val ymlProxies = ArrayList<Map<String, Any>>()
@@ -64,7 +65,7 @@ class Clash(proxies: List<Proxy>) {
             addAll(Rules.getReject("REJECT"))
             addAll(Rules.getProxy(autoName))
             // 未匹配到规则的走直连
-            add("MATCH,${defaultName}")
+            add("MATCH, $defaultName")
         }
     }
 

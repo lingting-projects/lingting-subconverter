@@ -11358,3 +11358,4 @@ rules:
     - DOMAIN,connect.epicgames.dev
     - DOMAIN,static-assets-prod.unrealengine.com
     - DOMAIN,de.taishan.pro
+    - DOMAIN,jp.taishan1.pro
