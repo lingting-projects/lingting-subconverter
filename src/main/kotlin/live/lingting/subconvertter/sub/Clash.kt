@@ -1,13 +1,12 @@
 package live.lingting.subconvertter.sub
 
 import live.lingting.subconvertter.Proxy
-import live.lingting.subconvertter.Rules
 import live.lingting.subconvertter.Yml
 
 /**
  * @author lingting 2024-05-25 15:06
  */
-class Clash(proxies: List<Proxy>) {
+class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
     private val yml = LinkedHashMap<String, Any>()
 
     init {
@@ -74,12 +73,31 @@ class Clash(proxies: List<Proxy>) {
             add(default)
             addAll(areaGroups.values)
         }
+
+        yml["rule-providers"] = LinkedHashMap<String, Any>().apply {
+            put("reject", buildRule("reject"))
+            put("direct", buildRule("direct"))
+            put("proxy", buildRule("proxy"))
+        }
+
         yml["rules"] = ArrayList<String>().apply {
-            addAll(Rules.getDirect("DIRECT"))
-            addAll(Rules.getReject("REJECT"))
-            addAll(Rules.getProxy(autoName))
+            add("rule-set, reject , REJECT")
+            add("rule-set, direct , DIRECT")
+            add("rule-set, proxy , $autoName")
             // 未匹配到规则的走直连
             add("MATCH, $defaultName")
+        }
+    }
+
+    private fun buildRule(name: String): LinkedHashMap<String, Any> {
+        return LinkedHashMap<String, Any>().apply {
+            put("type", "http")
+            put("url", getGistFile("rules.$name.classical"))
+            put("format", "text")
+            put("path", "./rules/$name.classical.txt")
+            put("behavior", "classical")
+            // 更新间隔
+            put("interval", 3600)
         }
     }
 
@@ -88,7 +106,9 @@ class Clash(proxies: List<Proxy>) {
             put("name", name)
             put("type", "url-test")
             put("url", "https://cp.cloudflare.com/generate_204")
+            // 延迟测试间隔
             put("interval", 300)
+            // 测试后延迟差大于此值才会切换节点
             put("tolerance", 50)
         }
     }

@@ -22,13 +22,12 @@ jobs:
       GIST_PROXY_PASSWORD: ${{ secrets.GIST_PROXY_PASSWORD }}
     steps:
       - uses: actions/checkout@v3
-      - name: Step up
-        run: |
-          chmod +x ./gradlew
       - name: Set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'temurin'
       - name: Convert
-        run: ./gradlew clean test --tests live.lingting.subconverter.MainTest
+        run: |
+          chmod +x ./gradlew
+          ./gradlew clean test --tests live.lingting.subconverter.GistTest.convert

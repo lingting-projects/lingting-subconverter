@@ -3,7 +3,6 @@ package live.lingting.subconvertter
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.core.type.TypeReference
 import live.lingting.framework.jackson.JacksonUtils
-import live.lingting.framework.util.StreamUtils
 
 /**
  * @author lingting 2024-05-25 14:01
@@ -16,9 +15,7 @@ class Area(@JsonProperty("code") val code: String, @JsonProperty("name") val nam
         private val map = HashMap<String, Area>()
 
         init {
-            val json = Companion::class.java.getResourceAsStream("/area_codes.json").use {
-                StreamUtils.toString(it)
-            }
+            val json = Resources.string("/area_codes.json")
 
             class T : TypeReference<Map<String, Area>>() {}
             JacksonUtils.toObj(json, T()).forEach {

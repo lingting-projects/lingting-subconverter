@@ -48,6 +48,46 @@ class Gist(private val username: String, private val token: String?, private val
             it.build(get)
         }
 
+    private fun gistFile(filename: String): String {
+        return "https://gist.githubusercontent.com/${username}/${id}/raw/$filename"
+    }
+
+    private fun upsertGist(filename: String, content: String) {
+        if (!StringUtils.hasText(content)) {
+            log.warn("[$filename] content is empty!")
+            return
+        }
+        val map = buildMap {
+            put("description", "update by subconverter")
+            put("files", buildMap<String, Any> {
+                put(filename, mapOf("content" to content))
+            })
+        }
+        val json = JacksonUtils.toJson(map)
+        val uri = URI("https://api.github.com/gists/${id}")
+        HttpRequest.newBuilder()
+            .method("PATCH", HttpRequest.BodyPublishers.ofString(json))
+            .uri(uri)
+            .header("Accept", "application/vnd.github+json")
+            .header("Content-Type", "application/json")
+            .header("X-GitHub-Api-Version", "2022-11-28")
+            .let {
+                if (token != null) {
+                    it.header("Authorization", "Bearer $token")
+                }
+                it.build()
+            }
+            .let { client.request(it, BodyHandlers.ofString()) }
+            .let {
+                val message = "[$filename] response status: ${it.statusCode()}"
+                if (it.statusCode() == 200) {
+                    log.info(message)
+                } else {
+                    log.warn(message)
+                }
+            }
+    }
+
     fun remotes(): List<String> {
         try {
             val uri = URI("https://gist.githubusercontent.com/${username}/${id}/raw/subconverter.list")
@@ -74,51 +114,24 @@ class Gist(private val username: String, private val token: String?, private val
             }
 
         if (response.statusCode() != 200) {
-            log.error("[$i] response status: ${response.statusCode()}")
+            log.error("[$i] remote response status: ${response.statusCode()}")
             return
         }
-        log.info("[$i] response status: ${response.statusCode()}")
+        log.info("[$i] remote response status: ${response.statusCode()}")
         val list = Proxy.parse(response.body())
         val proxies = list.filter {
             !it.name.contains("IEPL")
                     && !it.name.contains("IPLC")
                     && !it.area.isCn()
         }
-        val yml = Clash(proxies).toYml()
-        if (!StringUtils.hasText(yml)) {
-            log.warn("[$i] yml is empty!")
-            return
-        }
-        val map = buildMap {
-            put("description", "update by subconverter")
-            put("files", buildMap<String, Any> {
-                put("${i}_clash", mapOf("content" to yml))
-            })
-        }
-        val json = JacksonUtils.toJson(map)
-        val uri = URI("https://api.github.com/gists/${id}")
-        HttpRequest.newBuilder()
-            .method("PATCH", HttpRequest.BodyPublishers.ofString(json))
-            .uri(uri)
-            .header("Accept", "application/vnd.github+json")
-            .header("Content-Type", "application/json")
-            .header("X-GitHub-Api-Version", "2022-11-28")
-            .let {
-                if (token != null) {
-                    it.header("Authorization", "Bearer $token")
-                }
-                it.build()
-            }
-            .let { client.request(it, BodyHandlers.ofString()) }
-            .let {
-                val message = "[$i] response status: ${it.statusCode()}"
-                if (it.statusCode() == 200) {
-                    log.info(message)
-                } else {
-                    log.warn(message)
-                }
-            }
+        val clash = Clash(proxies) { s -> gistFile(s) }
+        val yml = clash.toYml()
+        upsertGist("${i}_clash", yml)
     }
 
-
+    fun rules() {
+        upsertGist("rules.reject.classical", Resources.string("rules.reject.classical"))
+        upsertGist("rules.direct.classical", Resources.string("rules.direct.classical"))
+        upsertGist("rules.proxy.classical", Resources.string("rules.proxy.classical"))
+    }
 }
