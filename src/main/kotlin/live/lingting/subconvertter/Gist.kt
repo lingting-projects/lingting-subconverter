@@ -4,10 +4,8 @@ import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils
 import live.lingting.framework.util.StringUtils
 import live.lingting.subconvertter.sub.Clash
-import okhttp3.Credentials
 import org.slf4j.LoggerFactory
-import java.net.Proxy.Type
-import java.net.URI
+import java.net.*
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
 import java.time.Duration
@@ -20,19 +18,21 @@ class Gist(private val username: String, private val token: String?, private val
     private val log = LoggerFactory.getLogger(javaClass)
     private val client = HttpDelegateClient.okhttp().callTimeout(Duration.ofMinutes(10))
         .readTimeout(Duration.ofMinutes(10)).let {
-            val selector = RequestProxySelector()
-            // 代理非直连
-            if (selector.select(null)[0].type() != Type.DIRECT) {
-                it.proxySelector(selector)
+            val host = System.getenv("GIST_PROXY_HOST")
+            val port = System.getenv("GIST_PROXY_PORT")
+
+            if (!host.isNullOrBlank() && !port.isNullOrBlank()) {
+                it.proxySelector(ProxySelector.of(InetSocketAddress(host, port.toInt())))
+                log.debug("using proxy!")
 
                 val pu = System.getenv("GIST_PROXY_USERNAME")
                 val pp = System.getenv("GIST_PROXY_PASSWORD")
                 if (pu != null && pp != null) {
-                    it.authenticator { _, response ->
-                        response.request.newBuilder()
-                            .header("Proxy-Authorization", Credentials.basic(pu, pp))
-                            .build()
-                    }
+                    Authenticator.setDefault(object : Authenticator() {
+                        override fun getPasswordAuthentication(): PasswordAuthentication {
+                            return PasswordAuthentication(pu, pp.toCharArray())
+                        }
+                    })
                 }
             }
 
