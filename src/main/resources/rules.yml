@@ -407,6 +407,7 @@ rules:
     - PROCESS-NAME,cloudflared
     - PROCESS-NAME,fdm
     - PROCESS-NAME,parsecd
+    - PROCESS-NAME,parsecd.exe
     - PROCESS-NAME,privoxy
     - PROCESS-NAME,qBittorrent
     - PROCESS-NAME,qbittorrent*
