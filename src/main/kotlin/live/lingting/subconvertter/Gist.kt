@@ -4,7 +4,9 @@ import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils
 import live.lingting.framework.util.StringUtils
 import live.lingting.subconvertter.sub.Clash
+import okhttp3.Credentials
 import org.slf4j.LoggerFactory
+import java.net.Proxy.Type
 import java.net.URI
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
@@ -17,7 +19,25 @@ class Gist(private val username: String, private val token: String?, private val
 
     private val log = LoggerFactory.getLogger(javaClass)
     private val client = HttpDelegateClient.okhttp().callTimeout(Duration.ofMinutes(10))
-        .readTimeout(Duration.ofMinutes(10)).build()
+        .readTimeout(Duration.ofMinutes(10)).let {
+            val selector = RequestProxySelector()
+            // 代理非直连
+            if (selector.select(null)[0].type() != Type.DIRECT) {
+                it.proxySelector(selector)
+
+                val pu = System.getenv("GIST_PROXY_USERNAME")
+                val pp = System.getenv("GIST_PROXY_PASSWORD")
+                if (pu != null && pp != null) {
+                    it.authenticator { _, response ->
+                        response.request.newBuilder()
+                            .header("Proxy-Authorization", Credentials.basic(pu, pp))
+                            .build()
+                    }
+                }
+            }
+
+            it.build()
+        }
 
     fun remotes(): List<String> {
         try {
@@ -34,7 +54,16 @@ class Gist(private val username: String, private val token: String?, private val
 
     fun handler(i: Int, url: String) {
         log.info("[$i] start handler: $url")
-        val response = client[URI(url), BodyHandlers.ofString()]
+        val remoteUrl = URI(url)
+        val response = HttpRequest.newBuilder()
+            .GET()
+            .uri(remoteUrl)
+            .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.90 Safari/537.36")
+            .build()
+            .let {
+                client.request(it, BodyHandlers.ofString())
+            }
+
         if (response.statusCode() != 200) {
             log.error("[$i] response status: ${response.statusCode()}")
             return
@@ -69,9 +98,8 @@ class Gist(private val username: String, private val token: String?, private val
                 if (token != null) {
                     it.header("Authorization", "Bearer $token")
                 }
-                it
+                it.build()
             }
-            .build()
             .let { client.request(it, BodyHandlers.ofString()) }
             .let {
                 val message = "[$i] response status: ${it.statusCode()}"
