@@ -35,13 +35,25 @@ class Clash(proxies: List<Proxy>) {
             }
         }
 
+        // 节点选择
+        val selectName = "节点选择"
+        val select = buildGroup(selectName).apply {
+            put("type", "select")
+            put("proxies", ArrayList<String>().apply {
+                add("DIRECT")
+                ymlProxies.forEach { add(it["name"] as String) }
+                add("REJECT")
+            })
+        }
+
         // 自动选择
         val autoName = "自动选择"
         val auto = buildGroup(autoName).apply {
             put("proxies", ArrayList<String>().apply {
                 add("DIRECT")
+                add(selectName)
                 areaGroups.forEach { add(it.value["name"] as String) }
-                ymlProxies.forEach { add(it["name"] as String) }
+                add("REJECT")
             })
         }
         // 默认选择
@@ -51,11 +63,13 @@ class Clash(proxies: List<Proxy>) {
             put("proxies", ArrayList<String>().apply {
                 add("DIRECT")
                 add(autoName)
+                add("REJECT")
             })
         }
 
         yml["proxies"] = ymlProxies
         yml["proxy-groups"] = ArrayList<Map<String, Any>>().apply {
+            add(select)
             add(auto)
             add(default)
             addAll(areaGroups.values)
@@ -73,7 +87,7 @@ class Clash(proxies: List<Proxy>) {
         return LinkedHashMap<String, Any>().apply {
             put("name", name)
             put("type", "url-test")
-            put("url", "http://cp.cloudflare.com/generate_204")
+            put("url", "https://cp.cloudflare.com/generate_204")
             put("interval", 300)
             put("tolerance", 50)
         }
