@@ -43,6 +43,8 @@ class Gist(private val username: String, private val token: String?, private val
         val list = Proxy.parse(response.body())
         val proxies = list.filter {
             !it.name.contains("IEPL")
+                    && !it.name.contains("IPLC")
+                    && !it.area.isCn()
         }
         val yml = Clash(proxies).toYml()
         if (!StringUtils.hasText(yml)) {

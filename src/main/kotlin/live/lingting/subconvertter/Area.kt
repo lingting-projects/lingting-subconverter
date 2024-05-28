@@ -41,4 +41,8 @@ class Area(@JsonProperty("code") val code: String, @JsonProperty("name") val nam
     }
 
     fun isEmpty() = code.isEmpty()
+
+    fun isCn(): Boolean {
+        return code == "CN" || code == "HK" || code == "MO" || code == "TW"
+    }
 }
