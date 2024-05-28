@@ -16,6 +16,10 @@ jobs:
       GIST_ID: ${{ secrets.GIST_ID }}
       GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
       GIST_USERNAME: ${{ secrets.GIST_USERNAME }}
+      GIST_PROXY_HOST: ${{ secrets.GIST_PROXY_HOST }}
+      GIST_PROXY_PORT: ${{ secrets.GIST_PROXY_PORT }}
+      GIST_PROXY_USERNAME: ${{ secrets.GIST_PROXY_USERNAME }}
+      GIST_PROXY_PASSWORD: ${{ secrets.GIST_PROXY_PASSWORD }}
     steps:
       - uses: actions/checkout@v3
       - name: Step up
