@@ -4,8 +4,12 @@ import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils
 import live.lingting.framework.util.StringUtils
 import live.lingting.subconvertter.sub.Clash
+import okhttp3.Credentials
+import okhttp3.OkHttpClient
 import org.slf4j.LoggerFactory
-import java.net.*
+import java.net.InetSocketAddress
+import java.net.ProxySelector
+import java.net.URI
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
 import java.time.Duration
@@ -21,22 +25,27 @@ class Gist(private val username: String, private val token: String?, private val
             val host = System.getenv("GIST_PROXY_HOST")
             val port = System.getenv("GIST_PROXY_PORT")
 
+            var get: () -> OkHttpClient.Builder = { OkHttpClient.Builder() }
             if (!host.isNullOrBlank() && !port.isNullOrBlank()) {
                 it.proxySelector(ProxySelector.of(InetSocketAddress(host, port.toInt())))
-                log.debug("using proxy!")
-
                 val pu = System.getenv("GIST_PROXY_USERNAME")
                 val pp = System.getenv("GIST_PROXY_PASSWORD")
+                log.debug("using proxy! username: $pu")
                 if (pu != null && pp != null) {
-                    Authenticator.setDefault(object : Authenticator() {
-                        override fun getPasswordAuthentication(): PasswordAuthentication {
-                            return PasswordAuthentication(pu, pp.toCharArray())
-                        }
-                    })
+                    get = {
+                        OkHttpClient.Builder()
+                            .proxyAuthenticator { _, response ->
+                                response.request
+                                    .newBuilder()
+                                    .header("Proxy-Authorization", Credentials.basic(pu, pp))
+                                    .build()
+
+                            }
+                    }
                 }
             }
 
-            it.build()
+            it.build(get)
         }
 
     fun remotes(): List<String> {
