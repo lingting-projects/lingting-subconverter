@@ -18,6 +18,34 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         yml["mode"] = "rule"
         yml["log-level"] = "info"
         yml["external-controller"] = ":9090"
+        yml["dns"] = LinkedHashMap<String, Any>().apply {
+            put("enable", true)
+            put("ipv6", false)
+            put(
+                "nameserver", listOf(
+                    "https://1.1.1.1/dns-query",
+                    "https://1.0.0.1/dns-query",
+                    "quic://dns.cooluc.com",
+                    "https://doh.apad.pro/dns-query",
+                    "https://223.5.5.5/dns-query",
+                    "https://223.6.6.6/dns-query",
+                    "https://dns.alidns.com/dns-query",
+                    "https://doh.360.cn/dns-query",
+                )
+            )
+            put(
+                "fallback", listOf(
+                    "https://8.8.8.8/dns-query",
+                    "tls://dns.rubyfish.cn:853",
+                    "tls://1.0.0.1:853",
+                    "tls://dns.google:853",
+                    "https://dns.rubyfish.cn/dns-query",
+                    "https://cloudflare-dns.com/dns-query",
+                    "https://dns.google/dns-query",
+                    "tls://dns.jerryw.cn",
+                )
+            )
+        }
         val ymlProxies = ArrayList<Map<String, Any>>()
         val areaGroups = LinkedHashMap<String, Map<String, Any>>()
 
@@ -77,14 +105,21 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
 
         yml["rule-providers"] = LinkedHashMap<String, Any>().apply {
             put("reject", buildRule("reject"))
+            put("reject.ip", buildRule("reject.ip"))
             put("direct", buildRule("direct"))
+            put("direct.ip", buildRule("direct.ip"))
             put("proxy", buildRule("proxy"))
+            put("proxy.ip", buildRule("proxy.ip"))
         }
 
         yml["rules"] = ArrayList<String>().apply {
             add("rule-set, reject , REJECT")
             add("rule-set, direct , DIRECT")
             add("rule-set, proxy , $autoName")
+            add("rule-set, reject.ip , REJECT")
+            add("GEOIP, CN, DIRECT")
+            add("rule-set, direct.ip , DIRECT")
+            add("rule-set, proxy.ip , $autoName")
             // 未匹配到规则的走直连
             add("MATCH, $defaultName")
         }
@@ -98,7 +133,7 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             put("path", "./rules/$name.classical.txt")
             put("behavior", "classical")
             // 更新间隔
-            put("interval", Duration.ofDays(1).toSeconds())
+            put("interval", Duration.ofHours(12).toSeconds())
         }
     }
 

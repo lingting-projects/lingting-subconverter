@@ -4520,6 +4520,6 @@ PROCESS-NAME,uTorrent.exe
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.net
 DOMAIN-SUFFIX,jetbrains.com
+DOMAIN-SUFFIX,chatglm.cn
 PROCESS-NAME,kleopatra.exe
 DST-PORT,22
-GEOIP,CN
