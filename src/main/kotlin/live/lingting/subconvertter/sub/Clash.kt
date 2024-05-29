@@ -2,6 +2,7 @@ package live.lingting.subconvertter.sub
 
 import live.lingting.subconvertter.Proxy
 import live.lingting.subconvertter.Yml
+import java.time.Duration
 
 /**
  * @author lingting 2024-05-25 15:06
@@ -97,7 +98,7 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             put("path", "./rules/$name.classical.txt")
             put("behavior", "classical")
             // 更新间隔
-            put("interval", 3600)
+            put("interval", Duration.ofDays(1).toSeconds())
         }
     }
 
@@ -107,7 +108,7 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             put("type", "url-test")
             put("url", "https://cp.cloudflare.com/generate_204")
             // 延迟测试间隔
-            put("interval", 300)
+            put("interval", Duration.ofMinutes(10).toSeconds())
             // 测试后延迟差大于此值才会切换节点
             put("tolerance", 50)
         }
