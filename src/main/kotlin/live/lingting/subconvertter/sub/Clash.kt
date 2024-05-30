@@ -117,8 +117,8 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             add("rule-set, direct , DIRECT")
             add("rule-set, proxy , $autoName")
             add("rule-set, reject.ip , REJECT")
-            add("GEOIP, CN, DIRECT")
             add("rule-set, direct.ip , DIRECT")
+            add("GEOIP, CN, DIRECT")
             add("rule-set, proxy.ip , $autoName")
             // 未匹配到规则的走直连
             add("MATCH, $defaultName")
