@@ -29,16 +29,20 @@ class Gist(private val username: String, private val token: String?, private val
             val builder = OkHttpClient.Builder()
             if (!host.isNullOrBlank() && !port.isNullOrBlank()) {
                 it.proxySelector(ProxySelector.of(InetSocketAddress(host, port.toInt())))
-                val pu = System.getenv("GIST_PROXY_USERNAME")
+                var pu = System.getenv("GIST_PROXY_USERNAME")
                 val pp = System.getenv("GIST_PROXY_PASSWORD")
                 log.debug("using proxy! username: $pu")
                 if (pu != null && pp != null) {
+                    // 动态拼接
+                    if (pu.contains("%d")) {
+                        pu = pu.format(System.currentTimeMillis())
+                    }
+
                     builder.proxyAuthenticator { _, response ->
                         response.request
                             .newBuilder()
                             .header("Proxy-Authorization", Credentials.basic(pu, pp))
                             .build()
-
                     }
                 }
             }
