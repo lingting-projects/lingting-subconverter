@@ -30,7 +30,7 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         }
         // geo配置
         yml["geodata-mode"] = true
-        yml["geox-url"] =  LinkedHashMap<String, Any>().apply {
+        yml["geox-url"] = LinkedHashMap<String, Any>().apply {
             put("geoip", "https://fastgh.lainbo.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat")
             put("geosite", "https://fastgh.lainbo.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat")
             put("mmdb", "https://fastgh.lainbo.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country-lite.mmdb")
@@ -38,7 +38,7 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         yml["dns"] = LinkedHashMap<String, Any>().apply {
             put("enable", true)
             put("ipv6", false)
-            put("default-nameserver", listOf("https://dns.alidns.com/dns-query"))
+            put("default-nameserver", listOf("https://223.6.6.6/dns-query", "https://223.5.5.5/dns-query"))
             put("nameserver", listOf("https://1.1.1.1/dns-query", "https://1.0.0.1/dns-query"))
             put("fallback", listOf("tls://dns.google:853", "https://cloudflare-dns.com/dns-query", "https://dns.google/dns-query"))
         }
