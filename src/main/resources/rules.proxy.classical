@@ -6234,6 +6234,7 @@ IP-CIDR6,2001:67c:4e8::/48,no-resolve
 IP-CIDR6,2001:b28:f23d::/48,no-resolve
 IP-CIDR6,2001:b28:f23f::/48,no-resolve
 DOMAIN-SUFFIX,steamcommunity.com
+DOMAIN,store.steampowered.com
 DOMAIN,connect.epicgames.dev
 DOMAIN,static-assets-prod.unrealengine.com
 DOMAIN,de.taishan.pro
