@@ -26,27 +26,24 @@ class Gist(private val username: String, private val token: String?, private val
             val host = System.getenv("GIST_PROXY_HOST")
             val port = System.getenv("GIST_PROXY_PORT")
 
-            var get: () -> OkHttpClient.Builder = { OkHttpClient.Builder() }
+            val builder = OkHttpClient.Builder()
             if (!host.isNullOrBlank() && !port.isNullOrBlank()) {
                 it.proxySelector(ProxySelector.of(InetSocketAddress(host, port.toInt())))
                 val pu = System.getenv("GIST_PROXY_USERNAME")
                 val pp = System.getenv("GIST_PROXY_PASSWORD")
                 log.debug("using proxy! username: $pu")
                 if (pu != null && pp != null) {
-                    get = {
-                        OkHttpClient.Builder()
-                            .proxyAuthenticator { _, response ->
-                                response.request
-                                    .newBuilder()
-                                    .header("Proxy-Authorization", Credentials.basic(pu, pp))
-                                    .build()
+                    builder.proxyAuthenticator { _, response ->
+                        response.request
+                            .newBuilder()
+                            .header("Proxy-Authorization", Credentials.basic(pu, pp))
+                            .build()
 
-                            }
                     }
                 }
             }
 
-            it.build(get)
+            it.build { builder }
         }
 
     private fun gistFile(filename: String): String {
@@ -108,7 +105,7 @@ class Gist(private val username: String, private val token: String?, private val
         val response = HttpRequest.newBuilder()
             .GET()
             .uri(remoteUrl)
-            .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.90 Safari/537.36")
+            .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36")
             .build()
             .let {
                 client.request(it, BodyHandlers.ofString())
