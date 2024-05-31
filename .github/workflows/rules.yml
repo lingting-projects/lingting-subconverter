@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  convert-ci:
+  rules-ci:
     runs-on: ubuntu-latest
     env:
       GIST_ID: ${{ secrets.GIST_ID }}
@@ -27,7 +27,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Convert
+      - name: Rules
         run: |
           chmod +x ./gradlew
           ./gradlew clean test --tests live.lingting.subconverter.GistTest.rules
