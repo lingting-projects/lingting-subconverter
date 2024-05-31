@@ -18,33 +18,29 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         yml["mode"] = "rule"
         yml["log-level"] = "info"
         yml["external-controller"] = ":9090"
+        // 统一测量延迟
+        yml["unified-delay"] = true
+        // 支持tcp并发
+        yml["tcp-concurrent"] = true
+        yml["profile"] = LinkedHashMap<String, Any>().apply {
+            // 缓存之前选择的节点
+            put("store-selected", true)
+            // 存储假IP
+            put("store-fake-ip", true)
+        }
+        // geo配置
+        yml["geodata-mode"] = true
+        yml["geox-url"] =  LinkedHashMap<String, Any>().apply {
+            put("geoip", "https://fastgh.lainbo.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat")
+            put("geosite", "https://fastgh.lainbo.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat")
+            put("mmdb", "https://fastgh.lainbo.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country-lite.mmdb")
+        }
         yml["dns"] = LinkedHashMap<String, Any>().apply {
             put("enable", true)
             put("ipv6", false)
-            put(
-                "nameserver", listOf(
-                    "https://1.1.1.1/dns-query",
-                    "https://1.0.0.1/dns-query",
-                    "quic://dns.cooluc.com",
-                    "https://doh.apad.pro/dns-query",
-                    "https://223.5.5.5/dns-query",
-                    "https://223.6.6.6/dns-query",
-                    "https://dns.alidns.com/dns-query",
-                    "https://doh.360.cn/dns-query",
-                )
-            )
-            put(
-                "fallback", listOf(
-                    "https://8.8.8.8/dns-query",
-                    "tls://dns.rubyfish.cn:853",
-                    "tls://1.0.0.1:853",
-                    "tls://dns.google:853",
-                    "https://dns.rubyfish.cn/dns-query",
-                    "https://cloudflare-dns.com/dns-query",
-                    "https://dns.google/dns-query",
-                    "tls://dns.jerryw.cn",
-                )
-            )
+            put("default-nameserver", listOf("https://dns.alidns.com/dns-query"))
+            put("nameserver", listOf("https://1.1.1.1/dns-query", "https://1.0.0.1/dns-query"))
+            put("fallback", listOf("tls://dns.google:853", "https://cloudflare-dns.com/dns-query", "https://dns.google/dns-query"))
         }
         val ymlProxies = ArrayList<Map<String, Any>>()
         val areaGroups = LinkedHashMap<String, Map<String, Any>>()
@@ -143,7 +139,7 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             put("type", "url-test")
             put("url", "https://cp.cloudflare.com/generate_204")
             // 延迟测试间隔
-            put("interval", Duration.ofMinutes(10).toSeconds())
+            put("interval", Duration.ofMinutes(1).toSeconds())
             // 测试后延迟差大于此值才会切换节点
             put("tolerance", 50)
         }
