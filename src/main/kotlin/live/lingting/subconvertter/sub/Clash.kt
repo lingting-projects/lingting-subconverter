@@ -74,10 +74,8 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         val autoName = "自动选择"
         val auto = buildGroup(autoName).apply {
             put("proxies", ArrayList<String>().apply {
-                add("DIRECT")
                 add(selectName)
                 areaGroups.forEach { add(it.value["name"] as String) }
-                add("REJECT")
             })
         }
         // 默认选择
