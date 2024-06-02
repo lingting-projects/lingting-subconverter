@@ -95,12 +95,13 @@ class Gist(private val username: String, private val token: String?, private val
             val uri = URI("https://gist.githubusercontent.com/${username}/${id}/raw/subconverter.list")
             val response = client[uri, BodyHandlers.ofString()]
             log.info("[remotes] response status: ${response.statusCode()}")
-            assert(response.statusCode() == 200)
-            return response.body().lines().map { it.trim() }
+            if (response.statusCode() == 200) {
+                return response.body().lines().map { it.trim() }
+            }
         } catch (e: Exception) {
             log.error("[remotes] read subconverter.list error!", e)
-            throw e
         }
+        return emptyList();
     }
 
     fun handler(i: Int, url: String) {
