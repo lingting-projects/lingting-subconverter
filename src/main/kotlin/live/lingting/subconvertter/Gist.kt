@@ -4,7 +4,6 @@ import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils
 import live.lingting.framework.util.StringUtils
 import live.lingting.subconvertter.sub.Clash
-import live.lingting.subconvertter.sub.ClashRules
 import okhttp3.Credentials
 import okhttp3.OkHttpClient
 import org.slf4j.LoggerFactory
@@ -139,14 +138,14 @@ class Gist(private val username: String, private val token: String?, private val
     }
 
     private fun rules(name: String) {
-        val rules = ClashRules.ofResource("$name.classical")
-        upsertGist("$name.classical", ArrayList<String>().apply {
-            addAll(rules.process)
-            addAll(rules.domain)
-            addAll(rules.other)
-        }.joinToString("\n"))
+        val rules = Rules.ofResource("$name.classical")
 
-        upsertGist("$name.ip.classical", rules.ip.joinToString("\n"))
+        upsertGist("$name.classical", Yml.dump(buildMap {
+            put("payload", rules.nonIp())
+        }))
+        upsertGist("$name.ip.classical", Yml.dump(buildMap {
+            put("payload", rules.ip())
+        }))
     }
 
 }

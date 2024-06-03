@@ -123,11 +123,11 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         return LinkedHashMap<String, Any>().apply {
             put("type", "http")
             put("url", getGistFile("rules.$name.classical"))
-            put("format", "text")
-            put("path", "./rules/$name.classical.txt")
+            put("format", "yaml")
+            put("path", "./rules/$name.classical.yml")
             put("behavior", "classical")
             // 更新间隔
-            put("interval", Duration.ofHours(12).toSeconds())
+            put("interval", Duration.ofHours(24).toSeconds())
         }
     }
 
