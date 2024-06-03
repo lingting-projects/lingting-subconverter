@@ -59,25 +59,28 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             }
         }
 
+
+        // 自动选择
+        val autoName = "自动选择"
+        val auto = buildGroup(autoName).apply {
+            put("proxies", ArrayList<String>().apply {
+                areaGroups.forEach { add(it.value["name"] as String) }
+            })
+        }
+
         // 节点选择
         val selectName = "节点选择"
         val select = buildGroup(selectName).apply {
             put("type", "select")
             put("proxies", ArrayList<String>().apply {
                 add("DIRECT")
+                add(autoName)
+                areaGroups.forEach { add(it.value["name"] as String) }
                 ymlProxies.forEach { add(it["name"] as String) }
                 add("REJECT")
             })
         }
 
-        // 自动选择
-        val autoName = "自动选择"
-        val auto = buildGroup(autoName).apply {
-            put("proxies", ArrayList<String>().apply {
-                add(selectName)
-                areaGroups.forEach { add(it.value["name"] as String) }
-            })
-        }
         // 默认选择
         val defaultName = "默认选择"
         val default = buildGroup(defaultName).apply {
@@ -109,11 +112,11 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         yml["rules"] = ArrayList<String>().apply {
             add("rule-set, reject , REJECT")
             add("rule-set, direct , DIRECT")
-            add("rule-set, proxy , $autoName")
+            add("rule-set, proxy , $selectName")
             add("rule-set, reject.ip , REJECT")
             add("rule-set, direct.ip , DIRECT")
             add("GEOIP, CN, DIRECT")
-            add("rule-set, proxy.ip , $autoName")
+            add("rule-set, proxy.ip , $selectName")
             // 未匹配到规则的走直连
             add("MATCH, $defaultName")
         }
