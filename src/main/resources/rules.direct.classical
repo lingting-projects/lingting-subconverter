@@ -4523,3 +4523,7 @@ DOMAIN-SUFFIX,jetbrains.com
 DOMAIN-SUFFIX,chatglm.cn
 PROCESS-NAME,kleopatra.exe
 DST-PORT,22
+DOMAIN-SUFFIX,modrinth.com
+DOMAIN-SUFFIX,fabricmc.net
+DOMAIN-SUFFIX,melon.icu
+DOMAIN-SUFFIX,qn.md
