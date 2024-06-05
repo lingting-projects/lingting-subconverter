@@ -7,8 +7,34 @@ import java.time.Duration
 /**
  * @author lingting 2024-05-25 15:06
  */
+@SuppressWarnings("kotlin:S125")
 class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
     private val yml = LinkedHashMap<String, Any>()
+
+    private val cnNameservers = listOf(
+        // 阿里云公共DNS
+        "https://dns.alidns.com/dns-query",
+        // 腾讯DNSPod
+        "https://doh.pub/dns-query",
+        // 360安全DNS
+        "https://doh.360.cn/dns-query",
+    )
+    private val otherNameservers = listOf(
+        // Cloudflare(主)
+        "https://1.1.1.1/dns-query",
+        // Cloudflare(备)
+        "https://1.0.0.1/dns-query",
+        // Google
+        "https://8.8.8.8/dns-query",
+        // OpenDNS(主)
+        "https://208.67.222.222/dns-query",
+        // OpenDNS(备)
+        "https://208.67.220.220/dns-query",
+        // Mullvad(主)
+        "https://194.242.2.2/dns-query",
+        // Mullvad(备)
+        "https://194.242.2.3/dns-query",
+    )
 
     init {
         yml["port"] = 7890
@@ -37,10 +63,33 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
         }
         yml["dns"] = LinkedHashMap<String, Any>().apply {
             put("enable", true)
-            put("ipv6", false)
-            put("default-nameserver", listOf("https://223.6.6.6/dns-query", "https://223.5.5.5/dns-query"))
-            put("nameserver", listOf("https://1.1.1.1/dns-query", "https://1.0.0.1/dns-query"))
-            put("fallback", listOf("tls://dns.google:853", "https://cloudflare-dns.com/dns-query", "https://dns.google/dns-query"))
+            put("listen", "0.0.0.0:1053")
+            put("ipv6", true)
+            put("cache-algorithm", "arc")
+
+            put("enhanced-mode", "fake-ip")
+            put("fake-ip-range", "198.18.0.1/16")
+            put("fake-ip-filter", ArrayList<String>().apply {
+                // 本地主机/设备
+                add("+.lan")
+                add("+.local")
+                // Windows网络出现小地球图标
+                add("+.msftconnecttest.com")
+                add("+.msftncsi.com")
+                // QQ快速登录检测失败
+                add("localhost.ptlogin2.qq.com")
+                add("localhost.sec.qq.com")
+                // 微信快速登录检测失败
+                add("localhost.work.weixin.qq.com")
+            })
+
+            put("default-nameserver", listOf("https://223.5.5.5/dns-query", "114.114.114.114", "https://1.1.1.1/dns-query"))
+            put("nameserver", listOf<String>() + cnNameservers + otherNameservers)
+            put("proxy-server-nameserver", otherNameservers)
+            put("nameserver-policy", LinkedHashMap<String, Any>().apply {
+                put("geosite:private,cn,geolocation-cn", cnNameservers)
+                put("geosite:google,youtube,telegram,gfw,geolocation-!cn", otherNameservers)
+            })
         }
         val ymlProxies = ArrayList<Map<String, Any>>()
         val areaGroups = LinkedHashMap<String, Map<String, Any>>()

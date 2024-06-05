@@ -137,8 +137,8 @@ class Gist(private val username: String, private val token: String?, private val
         rules("rules.proxy")
     }
 
-    private fun rules(name: String) {
-        val rules = Rules.ofResource("$name.classical")
+    private fun rules(name: String, source: Rules? = null) {
+        val rules = source ?: Rules.ofResource("$name.classical")
 
         upsertGist("$name.classical", Yml.dump(buildMap {
             put("payload", rules.nonIp())
