@@ -3,10 +3,10 @@ name: Rules CI Workflow
 on:
   push:
     paths:
-      - 'rules.**'
+      - '/**/rules.*.*'
   pull_request:
     paths:
-      - 'rules.**'
+      - '/**/rules.*.*'
   workflow_dispatch:
 
 jobs:
