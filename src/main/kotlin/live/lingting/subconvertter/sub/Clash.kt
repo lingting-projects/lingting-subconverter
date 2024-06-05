@@ -193,8 +193,8 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             put("url", "http://www.gstatic.com/generate_204")
             // 延迟测试间隔 - 不能太短. 可以根据节点数量计算一下单纯测试节点的流量消耗
             put("interval", Duration.ofMinutes(10).toSeconds())
-            // 测试后延迟差大于此值才会切换节点
-            put("tolerance", 50)
+            // 测试后延迟时间差(毫秒)大于此值才会切换节点
+            put("tolerance", 150)
         }
     }
 
