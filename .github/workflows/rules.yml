@@ -2,11 +2,10 @@ name: Rules CI Workflow
 
 on:
   push:
+    branches:
+      - master
     paths:
-      - '/**/rules.*.*'
-  pull_request:
-    paths:
-      - '/**/rules.*.*'
+      - 'src/main/resources/rules.**'
   workflow_dispatch:
 
 jobs:
