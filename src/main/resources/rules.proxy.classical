@@ -173,7 +173,9 @@ DOMAIN-KEYWORD,nicegram
 PROCESS-NAME,Telegram.exe
 PROCESS-NAME,nekox.messenger
 PROCESS-NAME,org.telegram.messenger
+PROCESS-NAME,org.telegram.messenger.web
 PROCESS-NAME,telegram-desktop
+PROCESS-NAME,com.whatsapp
 DOMAIN,api.waqi.info
 DOMAIN,aqi.aqicn.org
 DOMAIN,assets-priconne-redive-us.akamaized.net
