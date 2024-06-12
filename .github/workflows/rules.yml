@@ -19,6 +19,7 @@ jobs:
       GIST_PROXY_PORT: ${{ secrets.GIST_PROXY_PORT }}
       GIST_PROXY_USERNAME: ${{ secrets.GIST_PROXY_USERNAME }}
       GIST_PROXY_PASSWORD: ${{ secrets.GIST_PROXY_PASSWORD }}
+      GIST_SUBCONVERTER: ${{ secrets.GIST_SUBCONVERTER }}
     steps:
       - uses: actions/checkout@v3
       - name: Set up JDK 17
