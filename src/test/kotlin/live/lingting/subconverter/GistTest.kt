@@ -4,6 +4,7 @@ import live.lingting.subconvertter.Gist
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Test
 import org.slf4j.LoggerFactory
+import java.time.LocalDateTime
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -28,14 +29,17 @@ class GistTest {
      */
     @Test
     fun convert() {
+        val remoteUrl = System.getenv("GIST_SUBCONVERTER")
+        assertNotNull(remoteUrl)
         log.warn("start convert.")
+        val now = LocalDateTime.now()
         val atomic = AtomicInteger(0)
         run { gist ->
-            for ((index, url) in gist.remotes().withIndex()) {
+            for ((index, url) in gist.remotes(remoteUrl).withIndex()) {
                 atomic.incrementAndGet()
                 Thread {
                     try {
-                        gist.handler(index, url)
+                        gist.handler(index, url, now)
                     } catch (e: Exception) {
                         log.error("handler error! index: $index; url: $url", e)
                     } finally {

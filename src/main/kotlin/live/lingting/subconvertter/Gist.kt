@@ -13,6 +13,7 @@ import java.net.URI
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
 import java.time.Duration
+import java.time.LocalDateTime
 
 /**
  * @author lingting 2024-05-25 12:02
@@ -89,9 +90,9 @@ class Gist(private val username: String, private val token: String?, private val
             }
     }
 
-    fun remotes(): List<String> {
+    fun remotes(url: String): List<String> {
         try {
-            val uri = URI("https://gist.githubusercontent.com/${username}/${id}/raw/subconverter.list")
+            val uri = URI(url)
             val response = client[uri, BodyHandlers.ofString()]
             log.info("[remotes] response status: ${response.statusCode()}")
             if (response.statusCode() == 200) {
@@ -103,7 +104,7 @@ class Gist(private val username: String, private val token: String?, private val
         return emptyList();
     }
 
-    fun handler(i: Int, url: String) {
+    fun handler(i: Int, url: String, now: LocalDateTime) {
         log.info("[$i] start handler: $url")
         val remoteUrl = URI(url)
         val response = HttpRequest.newBuilder()
@@ -126,7 +127,7 @@ class Gist(private val username: String, private val token: String?, private val
                     && !it.name.contains("IPLC")
                     && !it.area.isCn()
         }
-        val clash = Clash(proxies) { s -> gistFile(s) }
+        val clash = Clash(proxies, now) { s -> gistFile(s) }
         val yml = clash.toYml()
         upsertGist("${i}_clash", yml)
     }

@@ -1,14 +1,16 @@
 package live.lingting.subconvertter.sub
 
+import live.lingting.framework.util.LocalDateTimeUtils
 import live.lingting.subconvertter.Proxy
 import live.lingting.subconvertter.Yml
 import java.time.Duration
+import java.time.LocalDateTime
 
 /**
  * @author lingting 2024-05-25 15:06
  */
 @SuppressWarnings("kotlin:S125")
-class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
+class Clash(proxies: List<Proxy>, time: LocalDateTime?, private val getGistFile: (String) -> String) {
     private val yml = LinkedHashMap<String, Any>()
 
     private val cnNameservers = listOf(
@@ -108,6 +110,12 @@ class Clash(proxies: List<Proxy>, private val getGistFile: (String) -> String) {
             }
         }
 
+        // 如果指定了时间
+        time?.let {
+            val timeProxies = LinkedHashMap<String, Any>(ymlProxies[0])
+            timeProxies["name"] = "更新时间: ${LocalDateTimeUtils.format(it)}"
+            ymlProxies.add(0, timeProxies)
+        }
 
         // 自动选择
         val autoName = "自动选择"
