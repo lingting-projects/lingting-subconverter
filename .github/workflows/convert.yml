@@ -6,8 +6,6 @@ on:
       - master
     paths-ignore:
       - 'src/main/resources/rules.**'
-  schedule:
-    - cron: "0/30 * * * *"
   workflow_dispatch:
 
 jobs:
