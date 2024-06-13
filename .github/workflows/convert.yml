@@ -40,5 +40,6 @@ jobs:
 
       - name: Convert
         run: |
+          echo "::set-env name=TZ::Asia/Shanghai"
           chmod +x ./gradlew
-          ./gradlew clean test --tests live.lingting.subconverter.GistTest.convert
+          ./gradlew clean test --tests live.lingting.subconverter.GistTest.convert --no-build-cache
