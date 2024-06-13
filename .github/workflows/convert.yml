@@ -27,7 +27,18 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v2
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
       - name: Convert
         run: |
           chmod +x ./gradlew
-          ./gradlew clean test --tests live.lingting.subconverter.GistTest.convert
+          ./gradlew clean test --tests live.lingting.subconverter.GistTest.convert --quiet

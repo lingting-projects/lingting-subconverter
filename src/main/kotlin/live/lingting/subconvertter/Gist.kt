@@ -21,8 +21,8 @@ import java.time.LocalDateTime
 class Gist(private val username: String, private val token: String?, private val id: String) {
 
     private val log = LoggerFactory.getLogger(javaClass)
-    private val client = HttpDelegateClient.okhttp().callTimeout(Duration.ofMinutes(10))
-        .readTimeout(Duration.ofMinutes(10)).let {
+    private val client = HttpDelegateClient.okhttp().callTimeout(Duration.ofSeconds(10))
+        .readTimeout(Duration.ofSeconds(10)).let {
             val host = System.getenv("GIST_PROXY_HOST")
             val port = System.getenv("GIST_PROXY_PORT")
 

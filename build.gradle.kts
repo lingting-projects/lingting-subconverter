@@ -29,6 +29,7 @@ tasks.test {
     testLogging {
         showStandardStreams = true
     }
+    maxParallelForks = Runtime.getRuntime().availableProcessors() * 2
 }
 
 kotlin {
