@@ -41,4 +41,4 @@ jobs:
       - name: Convert
         run: |
           chmod +x ./gradlew
-          ./gradlew clean test --tests live.lingting.subconverter.GistTest.convert --quiet
+          ./gradlew clean test --tests live.lingting.subconverter.GistTest.convert
