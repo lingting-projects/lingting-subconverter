@@ -20,6 +20,7 @@ jobs:
       GIST_PROXY_USERNAME: ${{ secrets.GIST_PROXY_USERNAME }}
       GIST_PROXY_PASSWORD: ${{ secrets.GIST_PROXY_PASSWORD }}
       GIST_SUBCONVERTER: ${{ secrets.GIST_SUBCONVERTER }}
+      TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v3
       - name: Set up JDK 17
@@ -40,6 +41,5 @@ jobs:
 
       - name: Rules
         run: |
-          echo "::set-env name=TZ::Asia/Shanghai"
           chmod +x ./gradlew
           ./gradlew clean test --tests live.lingting.subconverter.GistTest.rules --no-build-cache

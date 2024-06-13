@@ -4,11 +4,8 @@ import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils
 import live.lingting.framework.util.StringUtils
 import live.lingting.subconvertter.sub.Clash
-import okhttp3.Credentials
 import okhttp3.OkHttpClient
 import org.slf4j.LoggerFactory
-import java.net.InetSocketAddress
-import java.net.ProxySelector
 import java.net.URI
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
@@ -23,30 +20,7 @@ class Gist(private val username: String, private val token: String?, private val
     private val log = LoggerFactory.getLogger(javaClass)
     private val client = HttpDelegateClient.okhttp().callTimeout(Duration.ofSeconds(10))
         .readTimeout(Duration.ofSeconds(10)).let {
-            val host = System.getenv("GIST_PROXY_HOST")
-            val port = System.getenv("GIST_PROXY_PORT")
-
             val builder = OkHttpClient.Builder()
-            if (!host.isNullOrBlank() && !port.isNullOrBlank()) {
-                it.proxySelector(ProxySelector.of(InetSocketAddress(host, port.toInt())))
-                var pu = System.getenv("GIST_PROXY_USERNAME")
-                val pp = System.getenv("GIST_PROXY_PASSWORD")
-                log.debug("using proxy! username: $pu")
-                if (pu != null && pp != null) {
-                    // 动态拼接
-                    if (pu.contains("%d")) {
-                        pu = pu.format(System.currentTimeMillis())
-                    }
-
-                    builder.proxyAuthenticator { _, response ->
-                        response.request
-                            .newBuilder()
-                            .header("Proxy-Authorization", Credentials.basic(pu, pp))
-                            .build()
-                    }
-                }
-            }
-
             it.build { builder }
         }
 
