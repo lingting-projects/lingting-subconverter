@@ -418,7 +418,11 @@ PROCESS-NAME,trojan
 PROCESS-NAME,trojan-go
 PROCESS-NAME,uTorrent
 PROCESS-NAME,v2ray
+PROCESS-NAME,v2ray.exe
 PROCESS-NAME,xray
+PROCESS-NAME,xray.exe
+PROCESS-NAME,sing-box
+PROCESS-NAME,sing-box.exe
 DOMAIN-SUFFIX,xboxlive.com
 DOMAIN-SUFFIX,gog.com
 DOMAIN-SUFFIX,steamcontent.com
