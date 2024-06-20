@@ -15,7 +15,7 @@ import java.time.LocalDateTime
 /**
  * @author lingting 2024-05-25 12:02
  */
-class Gist(private val username: String, private val token: String?, private val id: String) {
+class Gist(private val username: String, private val token: String?, private val id: String, private val ruleId: String) {
 
     private val log = LoggerFactory.getLogger(javaClass)
     private val client = HttpDelegateClient.okhttp().callTimeout(Duration.ofSeconds(10))
@@ -28,7 +28,7 @@ class Gist(private val username: String, private val token: String?, private val
         return "https://gist.githubusercontent.com/${username}/${id}/raw/$filename"
     }
 
-    private fun upsertGist(filename: String, content: String) {
+    private fun upsertGist(filename: String, content: String, id: String = this.id) {
         if (!StringUtils.hasText(content)) {
             log.warn("[$filename] content is empty!")
             return
@@ -117,10 +117,10 @@ class Gist(private val username: String, private val token: String?, private val
 
         upsertGist("$name.classical", Yml.dump(buildMap {
             put("payload", rules.nonIp())
-        }))
+        }), ruleId)
         upsertGist("$name.ip.classical", Yml.dump(buildMap {
             put("payload", rules.ip())
-        }))
+        }), ruleId)
     }
 
 }

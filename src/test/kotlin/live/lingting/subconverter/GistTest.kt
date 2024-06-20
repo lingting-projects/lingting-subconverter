@@ -20,7 +20,9 @@ class GistTest {
         val token = System.getenv("GIST_TOKEN")
         val id = System.getenv("GIST_ID")
         assertNotNull(id)
-        val gist = Gist(username, token, id)
+        val ruleId = System.getenv("GIST_RULE_ID")
+        assertNotNull(ruleId)
+        val gist = Gist(username, token, id, ruleId)
         consumer(gist)
     }
 
