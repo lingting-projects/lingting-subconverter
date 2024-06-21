@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GIST_ID: ${{ secrets.GIST_ID }}
+      GIST_RULE_ID: ${{ secrets.GIST_RULE_ID }}
       GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
       GIST_USERNAME: ${{ secrets.GIST_USERNAME }}
       GIST_PROXY_HOST: ${{ secrets.GIST_PROXY_HOST }}
