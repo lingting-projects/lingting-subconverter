@@ -4529,6 +4529,7 @@ DOMAIN-SUFFIX,bing.net
 DOMAIN-SUFFIX,jetbrains.com
 DOMAIN-SUFFIX,chatglm.cn
 PROCESS-NAME,kleopatra.exe
+PROCESS-NAME,OmenCommandCenterBackground.exe
 DST-PORT,22
 DOMAIN-SUFFIX,modrinth.com
 DOMAIN-SUFFIX,fabricmc.net
