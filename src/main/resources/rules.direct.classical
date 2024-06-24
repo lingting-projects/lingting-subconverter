@@ -4533,6 +4533,9 @@ PROCESS-NAME,OmenCommandCenterBackground.exe
 DST-PORT,22
 DOMAIN-SUFFIX,modrinth.com
 DOMAIN-SUFFIX,fabricmc.net
+DOMAIN-SUFFIX,runelite.net
+DOMAIN-SUFFIX,minecraft.net
+DOMAIN-SUFFIX,minecraftforge.net
 DOMAIN-SUFFIX,melon.icu
 DOMAIN-SUFFIX,qn.md
 DOMAIN-SUFFIX,forgecdn.net
