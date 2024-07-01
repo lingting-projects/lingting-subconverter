@@ -4616,3 +4616,6 @@ DOMAIN-SUFFIX,vimeocdn.com
 DOMAIN-SUFFIX,vox-cdn.com
 DOMAIN-SUFFIX,ypncdn.com
 DOMAIN-KEYWORD,fbcdn
+DOMAIN-SUFFIX,npm.community
+DOMAIN-SUFFIX,npmjs.com
+DOMAIN-SUFFIX,npmjs.org
