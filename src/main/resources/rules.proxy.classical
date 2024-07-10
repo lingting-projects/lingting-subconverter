@@ -18,7 +18,6 @@ DOMAIN-SUFFIX,github.community
 DOMAIN-SUFFIX,github.dev
 DOMAIN-SUFFIX,github.io
 DOMAIN-SUFFIX,githubapp.com
-DOMAIN-SUFFIX,githubassets.com
 DOMAIN-SUFFIX,githubhackathon.com
 DOMAIN-SUFFIX,githubnext.com
 DOMAIN-SUFFIX,githubpreview.dev
@@ -68,7 +67,6 @@ DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,observeit.net
 DOMAIN-SUFFIX,segment.io
-DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-KEYWORD,openai
 DOMAIN-SUFFIX,anthropic.com
@@ -92,7 +90,6 @@ DOMAIN,gemini.google.com
 DOMAIN,android.chat.openai.com
 DOMAIN,ios.chat.openai.com
 DOMAIN-SUFFIX,rfchost.com
-DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,ip-api.com
 DOMAIN-SUFFIX,scamalytics.com
 DOMAIN-SUFFIX,fast.com
