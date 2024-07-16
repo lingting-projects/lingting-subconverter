@@ -6007,3 +6007,7 @@ DOMAIN-SUFFIX,dmcdn.net
 DOMAIN-SUFFIX,cdnews.com.tw
 DOMAIN-SUFFIX,googleapps.com
 DOMAIN-SUFFIX,sentry.io
+DOMAIN,one.one.one.one
+DOMAIN-SUFFIX,cloudflare-dns.com
+DOMAIN-SUFFIX,dns.google
+DOMAIN-SUFFIX,dns.opendns.com
