@@ -44,12 +44,11 @@ class Rules(rules: List<String>) {
             }
         }
 
-
-        this.types = types.toArray(arrayOf())
-        this.process = process.toArray(arrayOf())
-        this.domain = domain.toArray(arrayOf())
-        this.other = other.toArray(arrayOf())
-        this.ip = ip.toArray(arrayOf())
+        this.types = types.sorted().toTypedArray()
+        this.process = process.sorted().toTypedArray()
+        this.domain = domain.sorted().toTypedArray()
+        this.other = other.sorted().toTypedArray()
+        this.ip = ip.sorted().toTypedArray()
     }
 
     fun nonIp(): Array<String> {

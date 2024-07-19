@@ -28,15 +28,13 @@ class Gist(private val username: String, private val token: String?, private val
         return "https://gist.githubusercontent.com/${username}/${id}/raw/$filename"
     }
 
-    private fun upsertGist(filename: String, content: String, id: String = this.id) {
-        if (!StringUtils.hasText(content)) {
-            log.warn("[$filename] content is empty!")
-            return
-        }
+    private fun upsertGist(files: Map<String, String>, id: String = this.id) {
         val map = buildMap {
             put("description", "update by subconverter")
             put("files", buildMap<String, Any> {
-                put(filename, mapOf("content" to content))
+                files.forEach { (key, value) ->
+                    put(key, mapOf("content" to value))
+                }
             })
         }
         val json = JacksonUtils.toJson(map)
@@ -55,13 +53,21 @@ class Gist(private val username: String, private val token: String?, private val
             }
             .let { client.request(it, BodyHandlers.ofString()) }
             .let {
-                val message = "[$filename] response status: ${it.statusCode()}"
+                val message = "[${files.keys.joinToString(",")}] response status: ${it.statusCode()}"
                 if (it.statusCode() == 200) {
                     log.info(message)
                 } else {
                     log.warn(message)
                 }
             }
+    }
+
+    private fun upsertGist(filename: String, content: String, id: String = this.id) {
+        if (!StringUtils.hasText(content)) {
+            log.warn("[$filename] content is empty!")
+            return
+        }
+        upsertGist(buildMap { filename to content }, id)
     }
 
     fun remotes(url: String): List<String> {
@@ -107,20 +113,15 @@ class Gist(private val username: String, private val token: String?, private val
     }
 
     fun rules() {
-        rules("rules.reject")
-        rules("rules.direct")
-        rules("rules.proxy")
-    }
+        val map = HashMap<String, String>()
 
-    private fun rules(name: String, source: Rules? = null) {
-        val rules = source ?: Rules.ofResource("$name.classical")
+        listOf("rules.reject", "rules.direct", "rules.proxy").forEach {
+            val rules = Rules.ofResource("$it.classical")
+            map["$it.classical"] = Yml.dump(buildMap { put("payload", rules.nonIp()) })
+            map["$it.ip.classical"] = Yml.dump(buildMap { put("payload", rules.ip()) })
+        }
 
-        upsertGist("$name.classical", Yml.dump(buildMap {
-            put("payload", rules.nonIp())
-        }), ruleId)
-        upsertGist("$name.ip.classical", Yml.dump(buildMap {
-            put("payload", rules.ip())
-        }), ruleId)
+        upsertGist(map, ruleId)
     }
 
 }
