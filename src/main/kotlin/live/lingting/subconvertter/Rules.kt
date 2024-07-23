@@ -1,17 +1,22 @@
 package live.lingting.subconvertter
 
 import live.lingting.framework.util.StringUtils
+import org.slf4j.LoggerFactory
+import java.util.function.BiConsumer
 
 /**
  * @author lingting 2024-05-29 22:18
  */
 @SuppressWarnings("kotlin:S6511")
 class Rules(rules: List<String>) {
+    private val log = LoggerFactory.getLogger(javaClass)
+
     private val types: Array<String>
     private val process: Array<String>
     private val domain: Array<String>
     private val other: Array<String>
     private val ip: Array<String>
+    private val nonIp: Array<String>;
 
     companion object {
         fun ofResource(resource: String): Rules {
@@ -49,20 +54,64 @@ class Rules(rules: List<String>) {
         this.domain = domain.sorted().toTypedArray()
         this.other = other.sorted().toTypedArray()
         this.ip = ip.sorted().toTypedArray()
-    }
 
-    fun classicalNonIp(): Array<String> {
-        return ArrayList<String>().apply {
+        nonIp = ArrayList<String>().apply {
             addAll(process)
             addAll(domain)
             addAll(other)
-        }.toArray(arrayOf())
+        }.sorted().toTypedArray()
     }
 
-    fun classicalIp(): Array<String> {
-        return ArrayList<String>().apply {
-            addAll(ip)
-        }.toArray(arrayOf())
+    fun classicalNonIp(): Map<String, Array<String>> {
+        return buildMap { put("payload", nonIp.clone()) }
+    }
+
+    fun classicalIp(): Map<String, Array<String>> {
+        return buildMap {
+            put("payload", ip.clone())
+        }
+    }
+
+    private fun json(values: Array<String>): List<Map<String, List<String>>> {
+        val rules = HashMap<String, MutableList<String>>()
+
+        val add = BiConsumer<String, String> { t, u ->
+            rules.computeIfAbsent(t) { ArrayList() }.add(u)
+        }
+
+        values.forEach {
+            val split = it.split(",")
+            val rawType = split[0]
+            val rawValue = split[1]
+
+            if (rawType.isEmpty() || rawValue.isEmpty()) {
+                log.warn("$rawType, $rawValue")
+                return@forEach
+            }
+            val value = rawValue.trim()
+            if (rawType == "DST-PORT") {
+                add.accept("port", value)
+                return@forEach
+            }
+            val type = rawType.trim().lowercase().replace("-", "_")
+            add.accept(type, value)
+        }
+
+        return listOf(rules);
+    }
+
+    fun jsonNonIp(): Map<String, Any> {
+        return buildMap {
+            put("version", 2)
+            put("rules", json(nonIp))
+        }
+    }
+
+    fun jsonIp(): Map<String, Any> {
+        return buildMap {
+            put("version", 2)
+            put("rules", json(ip))
+        }
     }
 
 }

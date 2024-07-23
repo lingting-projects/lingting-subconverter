@@ -60,8 +60,10 @@ class Gist(private val username: String, private val token: String?, private val
 
         listOf("rules.reject", "rules.direct", "rules.proxy").forEach {
             val rules = Rules.ofResource("$it.classical")
-            map["$it.classical"] = Yml.dump(buildMap { put("payload", rules.classicalNonIp()) })
-            map["$it.ip.classical"] = Yml.dump(buildMap { put("payload", rules.classicalIp()) })
+            map["$it.classical"] = Yml.dump(rules.classicalNonIp())
+            map["$it.ip.classical"] = Yml.dump(rules.classicalIp())
+            map["$it.json"] = Json.json(rules.jsonNonIp())
+            map["$it.ip.json"] = Json.json(rules.jsonIp())
         }
 
         upsertGist(map, ruleId)
