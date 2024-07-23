@@ -51,7 +51,7 @@ class Rules(rules: List<String>) {
         this.ip = ip.sorted().toTypedArray()
     }
 
-    fun nonIp(): Array<String> {
+    fun classicalNonIp(): Array<String> {
         return ArrayList<String>().apply {
             addAll(process)
             addAll(domain)
@@ -59,7 +59,7 @@ class Rules(rules: List<String>) {
         }.toArray(arrayOf())
     }
 
-    fun ip(): Array<String> {
+    fun classicalIp(): Array<String> {
         return ArrayList<String>().apply {
             addAll(ip)
         }.toArray(arrayOf())

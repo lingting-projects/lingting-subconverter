@@ -2,15 +2,12 @@ package live.lingting.subconvertter
 
 import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils
-import live.lingting.framework.util.StringUtils
-import live.lingting.subconvertter.sub.Clash
 import okhttp3.OkHttpClient
 import org.slf4j.LoggerFactory
 import java.net.URI
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
 import java.time.Duration
-import java.time.LocalDateTime
 
 /**
  * @author lingting 2024-05-25 12:02
@@ -23,10 +20,6 @@ class Gist(private val username: String, private val token: String?, private val
             val builder = OkHttpClient.Builder()
             it.build { builder }
         }
-
-    private fun gistFile(filename: String): String {
-        return "https://gist.githubusercontent.com/${username}/${id}/raw/$filename"
-    }
 
     private fun upsertGist(files: Map<String, String>, id: String = this.id) {
         val map = buildMap {
@@ -62,63 +55,13 @@ class Gist(private val username: String, private val token: String?, private val
             }
     }
 
-    private fun upsertGist(filename: String, content: String, id: String = this.id) {
-        if (!StringUtils.hasText(content)) {
-            log.warn("[$filename] content is empty!")
-            return
-        }
-        upsertGist(buildMap { filename to content }, id)
-    }
-
-    fun remotes(url: String): List<String> {
-        try {
-            val uri = URI(url)
-            val response = client[uri, BodyHandlers.ofString()]
-            log.info("[remotes] response status: ${response.statusCode()}")
-            if (response.statusCode() == 200) {
-                return response.body().lines().map { it.trim() }
-            }
-        } catch (e: Exception) {
-            log.error("[remotes] read subconverter.list error!", e)
-        }
-        return emptyList();
-    }
-
-    fun handler(i: Int, url: String, now: LocalDateTime) {
-        log.info("[$i] start handler: $url")
-        val remoteUrl = URI(url)
-        val response = HttpRequest.newBuilder()
-            .GET()
-            .uri(remoteUrl)
-            .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36")
-            .build()
-            .let {
-                client.request(it, BodyHandlers.ofString())
-            }
-
-        if (response.statusCode() != 200) {
-            log.error("[$i] remote response status: ${response.statusCode()}")
-            return
-        }
-        log.info("[$i] remote response status: ${response.statusCode()}")
-        val list = Proxy.parse(response.body())
-        val proxies = list.filter {
-            !it.name.contains("IEPL")
-                    && !it.name.contains("IPLC")
-                    && !it.area.isCn()
-        }
-        val clash = Clash(proxies, now) { s -> gistFile(s) }
-        val yml = clash.toYml()
-        upsertGist("${i}_clash", yml)
-    }
-
     fun rules() {
         val map = HashMap<String, String>()
 
         listOf("rules.reject", "rules.direct", "rules.proxy").forEach {
             val rules = Rules.ofResource("$it.classical")
-            map["$it.classical"] = Yml.dump(buildMap { put("payload", rules.nonIp()) })
-            map["$it.ip.classical"] = Yml.dump(buildMap { put("payload", rules.ip()) })
+            map["$it.classical"] = Yml.dump(buildMap { put("payload", rules.classicalNonIp()) })
+            map["$it.ip.classical"] = Yml.dump(buildMap { put("payload", rules.classicalIp()) })
         }
 
         upsertGist(map, ruleId)

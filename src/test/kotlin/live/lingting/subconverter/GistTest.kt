@@ -26,36 +26,6 @@ class GistTest {
         consumer(gist)
     }
 
-    /**
-     * .\gradlew clean test --tests live.lingting.subconverter.GistTest.convert
-     */
-    @Test
-    fun convert() {
-        val remoteUrl = System.getenv("GIST_SUBCONVERTER")
-        assertNotNull(remoteUrl)
-        log.warn("start convert.")
-        val now = LocalDateTime.now()
-        val atomic = AtomicInteger(0)
-        run { gist ->
-            for ((index, url) in gist.remotes(remoteUrl).withIndex()) {
-                atomic.incrementAndGet()
-                Thread {
-                    try {
-                        gist.handler(index, url, now)
-                    } catch (e: Exception) {
-                        log.error("handler error! index: $index; url: $url", e)
-                    } finally {
-                        atomic.decrementAndGet()
-                    }
-                }.start()
-            }
-        }
-        while (atomic.get() > 0) {
-            Thread.sleep(1000)
-        }
-        log.warn("end convert.")
-    }
-
     @Test
     fun rules() {
         log.info("start rules.")
