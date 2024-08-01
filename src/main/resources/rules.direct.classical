@@ -4572,7 +4572,6 @@ DOMAIN-SUFFIX,cloudflarestream.com
 DOMAIN-SUFFIX,cloudflaretest.com
 DOMAIN-SUFFIX,cloudflarewarp.com
 DOMAIN-SUFFIX,msedge.net
-DOMAIN-SUFFIX,githubusercontent.com
 DOMAIN,cdn.usefathom.com
 DOMAIN-SUFFIX,ahcdn.com
 DOMAIN-SUFFIX,aolcdn.com
@@ -4623,4 +4622,3 @@ DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,wp.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,paddle.com
-DOMAIN-SUFFIX,githubassets.com

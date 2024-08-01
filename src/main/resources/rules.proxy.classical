@@ -31,6 +31,8 @@ DOMAIN-SUFFIX,repo.new
 DOMAIN-SUFFIX,thegithubshop.com
 DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,github.dev
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
 DOMAIN,api-talk-v.lainbo.com
 DOMAIN,api-tg.lainbo.com
 DOMAIN,clock.lainbo.com
