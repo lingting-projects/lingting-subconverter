@@ -1,4 +1,4 @@
-package live.lingting.subconvertter
+package live.lingting.subconverter
 
 import com.fasterxml.jackson.databind.SerializationFeature
 import live.lingting.framework.jackson.JacksonUtils

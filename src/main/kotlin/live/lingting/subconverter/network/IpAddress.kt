@@ -1,4 +1,4 @@
-package live.lingting.subconvertter.network
+package live.lingting.subconverter.network
 
 import okhttp3.internal.toImmutableList
 

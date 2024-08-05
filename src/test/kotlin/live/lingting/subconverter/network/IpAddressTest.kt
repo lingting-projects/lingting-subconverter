@@ -1,4 +1,4 @@
-package live.lingting.subconvertter.network
+package live.lingting.subconverter.network
 
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue

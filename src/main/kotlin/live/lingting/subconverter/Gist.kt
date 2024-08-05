@@ -1,4 +1,4 @@
-package live.lingting.subconvertter
+package live.lingting.subconverter
 
 import live.lingting.framework.http.HttpDelegateClient
 import live.lingting.framework.jackson.JacksonUtils

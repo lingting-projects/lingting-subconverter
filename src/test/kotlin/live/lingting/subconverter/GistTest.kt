@@ -1,6 +1,5 @@
 package live.lingting.subconverter
 
-import live.lingting.subconvertter.Gist
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Test
 import org.slf4j.LoggerFactory

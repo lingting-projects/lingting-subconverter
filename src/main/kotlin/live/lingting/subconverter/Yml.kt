@@ -1,4 +1,4 @@
-package live.lingting.subconvertter
+package live.lingting.subconverter
 
 import org.yaml.snakeyaml.DumperOptions
 import org.yaml.snakeyaml.Yaml

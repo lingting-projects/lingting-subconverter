@@ -1,4 +1,4 @@
-package live.lingting.subconvertter
+package live.lingting.subconverter
 
 import live.lingting.framework.util.StringUtils
 import org.slf4j.LoggerFactory
