@@ -758,7 +758,6 @@ DOMAIN,analytics.strava.com
 DOMAIN,blzddist1-a.akamaihd.net
 DOMAIN,cdn.angruo.com
 DOMAIN,client.amplifi.com
-DOMAIN,download.jetbrains.com
 DOMAIN,images-cn.ssl-images-amazon.com
 DOMAIN,ip.istatmenus.app
 DOMAIN,kc.kexinshe.com
@@ -4526,7 +4525,6 @@ PROCESS-NAME,svchost.exe
 PROCESS-NAME,SearchHost.exe
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.net
-DOMAIN-SUFFIX,jetbrains.com
 DOMAIN-SUFFIX,chatglm.cn
 PROCESS-NAME,kleopatra.exe
 PROCESS-NAME,OmenCommandCenterBackground.exe
