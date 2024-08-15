@@ -72,11 +72,14 @@ class Rules(rules: List<String>) {
         }
     }
 
-    private fun json(values: Array<String>): List<Map<String, List<String>>> {
-        val rules = HashMap<String, MutableList<String>>()
+    private fun json(values: Array<String>): List<Map<String, Any>> {
+        val rules = HashMap<String, ArrayList<Any>>()
 
-        val add = BiConsumer<String, String> { t, u ->
-            rules.computeIfAbsent(t) { ArrayList() }.add(u)
+        val add = BiConsumer<String, Any> { t, u ->
+            val absent = rules.computeIfAbsent(t) { ArrayList() }
+            if (!absent.contains(u)) {
+                absent.add(u)
+            }
         }
 
         values.forEach {
@@ -90,14 +93,21 @@ class Rules(rules: List<String>) {
             }
             val value = rawValue.trim()
             if (rawType == "DST-PORT") {
-                add.accept("port", value)
+                add.accept("port", value.toInt())
+                return@forEach
+            } else if (rawType.startsWith("IP-CIDR")) {
+                add.accept("ip_cidr", value)
                 return@forEach
             }
             val type = rawType.trim().lowercase().replace("-", "_")
             add.accept(type, value)
         }
 
-        return listOf(rules);
+        return rules.entries.map {
+            buildMap {
+                put(it.key, it.value)
+            }
+        }
     }
 
     fun jsonNonIp(): Map<String, Any> {
