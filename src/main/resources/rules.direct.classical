@@ -4625,3 +4625,5 @@ DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,wp.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,paddle.com
+DOMAIN-SUFFIX,maven.org
+DOMAIN-SUFFIX,apache.org
