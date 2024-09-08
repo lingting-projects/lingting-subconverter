@@ -4628,3 +4628,6 @@ DOMAIN-SUFFIX,paddle.com
 DOMAIN-SUFFIX,maven.org
 DOMAIN-SUFFIX,apache.org
 DOMAIN-SUFFIX,sonatype.org
+DOMAIN-SUFFIX,akamai.net
+DOMAIN-SUFFIX,akamaihd.net
+DOMAIN-SUFFIX,akamaistream.net
