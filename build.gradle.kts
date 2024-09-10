@@ -14,7 +14,7 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("live.lingting.framework:lingting-dependencies:2024.01.24-SNAPSHOT"))
+    implementation(platform("live.lingting.framework:lingting-dependencies:2024.01.24-Bata-2"))
     implementation("live.lingting.framework:lingting-core")
     implementation("live.lingting.framework:lingting-jackson")
     implementation("live.lingting.framework:lingting-http")

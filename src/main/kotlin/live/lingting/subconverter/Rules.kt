@@ -20,7 +20,9 @@ class Rules(rules: List<String>) {
 
     companion object {
         fun ofResource(resource: String): Rules {
-            return Rules(Resources.string(resource).lines())
+            val path = if (resource.startsWith("/")) resource else "/$resource"
+            val string = Rules::class.java.getResource(path)?.readText() ?: ""
+            return Rules(string.lines())
         }
     }
 
@@ -30,7 +32,6 @@ class Rules(rules: List<String>) {
         val domain = HashSet<String>()
         val other = HashSet<String>()
         val ip = HashSet<String>()
-
 
         rules.forEach {
             if (!StringUtils.hasText(it)) {
@@ -62,21 +63,21 @@ class Rules(rules: List<String>) {
         }.sorted().toTypedArray()
     }
 
-    fun classicalNonIp(): Map<String, Array<String>> {
+    fun clashClassical(): Map<String, Array<String>> {
         return buildMap { put("payload", nonIp.clone()) }
     }
 
-    fun classicalIp(): Map<String, Array<String>> {
+    fun clashClassicalIp(): Map<String, Array<String>> {
         return buildMap {
             put("payload", ip.clone())
         }
     }
 
     private fun json(values: Array<String>): List<Map<String, Any>> {
-        val rules = HashMap<String, ArrayList<Any>>()
+        val rules = HashMap<String, HashSet<Any>>()
 
         val add = BiConsumer<String, Any> { t, u ->
-            val absent = rules.computeIfAbsent(t) { ArrayList() }
+            val absent = rules.computeIfAbsent(t) { HashSet() }
             if (!absent.contains(u)) {
                 absent.add(u)
             }
@@ -110,14 +111,21 @@ class Rules(rules: List<String>) {
         }
     }
 
-    fun jsonNonIp(): Map<String, Any> {
+    fun sing(): Map<String, Any> {
         return buildMap {
             put("version", 2)
             put("rules", json(nonIp))
         }
     }
 
-    fun jsonIp(): Map<String, Any> {
+    fun singNp(): Map<String, Any> {
+        return buildMap {
+            put("version", 2)
+            put("rules", json(domain + other))
+        }
+    }
+
+    fun singIp(): Map<String, Any> {
         return buildMap {
             put("version", 2)
             put("rules", json(ip))

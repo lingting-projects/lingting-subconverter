@@ -1,7 +1,8 @@
 package live.lingting.subconverter
 
-import live.lingting.framework.http.HttpDelegateClient
+import live.lingting.framework.http.HttpClient
 import live.lingting.framework.jackson.JacksonUtils
+import live.lingting.framework.thread.Async
 import okhttp3.OkHttpClient
 import org.slf4j.LoggerFactory
 import java.net.URI
@@ -12,16 +13,17 @@ import java.time.Duration
 /**
  * @author lingting 2024-05-25 12:02
  */
-class Gist(private val username: String, private val token: String?, private val id: String, private val ruleId: String) {
+class Gist(private val token: String?, private val id: String) {
 
     private val log = LoggerFactory.getLogger(javaClass)
-    private val client = HttpDelegateClient.okhttp().callTimeout(Duration.ofSeconds(10))
+
+    private val client = HttpClient.okhttp().callTimeout(Duration.ofSeconds(10))
         .readTimeout(Duration.ofSeconds(10)).let {
             val builder = OkHttpClient.Builder()
             it.build { builder }
         }
 
-    private fun upsertGist(files: Map<String, String>, id: String = this.id) {
+    private fun upsertGist(files: Map<String, String>) {
         val map = buildMap {
             put("description", "update by subconverter")
             put("files", buildMap<String, Any> {
@@ -56,17 +58,22 @@ class Gist(private val username: String, private val token: String?, private val
     }
 
     fun rules() {
-        val map = HashMap<String, String>()
+        val async = Async()
 
         listOf("rules.reject", "rules.direct", "rules.proxy").forEach {
-            val rules = Rules.ofResource("$it.classical")
-            map["$it.classical"] = Yml.dump(rules.classicalNonIp())
-            map["$it.ip.classical"] = Yml.dump(rules.classicalIp())
-            map["$it.json"] = Json.json(rules.jsonNonIp())
-            map["$it.ip.json"] = Json.json(rules.jsonIp())
+            async.execute {
+                val map = HashMap<String, String>()
+                val rules = Rules.ofResource("$it.classical")
+                map["$it.clash"] = Yml.dump(rules.clashClassical())
+                map["$it.ip.clash"] = Yml.dump(rules.clashClassicalIp())
+                map["$it.sing"] = JacksonUtils.toJson(rules.sing())
+                map["$it.np.sing"] = JacksonUtils.toJson(rules.singNp())
+                map["$it.ip.sing"] = JacksonUtils.toJson(rules.singIp())
+                upsertGist(map)
+            }
         }
 
-        upsertGist(map, ruleId)
+        async.await()
     }
 
 }

@@ -13,14 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GIST_ID: ${{ secrets.GIST_ID }}
-      GIST_RULE_ID: ${{ secrets.GIST_RULE_ID }}
       GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
-      GIST_USERNAME: ${{ secrets.GIST_USERNAME }}
-      GIST_PROXY_HOST: ${{ secrets.GIST_PROXY_HOST }}
-      GIST_PROXY_PORT: ${{ secrets.GIST_PROXY_PORT }}
-      GIST_PROXY_USERNAME: ${{ secrets.GIST_PROXY_USERNAME }}
-      GIST_PROXY_PASSWORD: ${{ secrets.GIST_PROXY_PASSWORD }}
-      GIST_SUBCONVERTER: ${{ secrets.GIST_SUBCONVERTER }}
       TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v4
