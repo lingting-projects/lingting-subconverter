@@ -6022,5 +6022,3 @@ IP-CIDR6,2620:119:35::35/128
 IP-CIDR6,2620:119:53::53/128
 DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,paradox-interactive.com
-DOMAIN,kessel-api.parsec.app
-DOMAIN,public.parsec.app
