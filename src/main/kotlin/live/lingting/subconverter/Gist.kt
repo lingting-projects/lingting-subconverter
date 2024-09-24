@@ -2,6 +2,7 @@ package live.lingting.subconverter
 
 import live.lingting.framework.http.HttpClient
 import live.lingting.framework.jackson.JacksonUtils
+import live.lingting.framework.lock.JavaReentrantLock
 import live.lingting.framework.thread.Async
 import okhttp3.OkHttpClient
 import org.slf4j.LoggerFactory
@@ -22,6 +23,7 @@ class Gist(private val token: String?, private val id: String) {
             val builder = OkHttpClient.Builder()
             it.build { builder }
         }
+    private val lock = JavaReentrantLock()
 
     private fun upsertGist(files: Map<String, String>) {
         val map = buildMap {
@@ -46,7 +48,7 @@ class Gist(private val token: String?, private val id: String) {
                 }
                 it.build()
             }
-            .let { client.request(it, BodyHandlers.ofString()) }
+            .let { lock.getByInterruptibly { client.request(it, BodyHandlers.ofString()) } }
             .let {
                 val message = "[${files.keys.joinToString(",")}] response status: ${it.statusCode()}"
                 if (it.statusCode() == 200) {
