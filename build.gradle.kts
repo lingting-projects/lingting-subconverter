@@ -32,6 +32,10 @@ tasks.test {
     maxParallelForks = Runtime.getRuntime().availableProcessors() * 2
 }
 
+tasks.compileKotlin {
+    incremental = true
+}
+
 kotlin {
     jvmToolchain(17)
 }
