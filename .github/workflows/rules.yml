@@ -30,4 +30,4 @@ jobs:
       - name: Rules
         run: |
           chmod +x ./gradlew
-          ./gradlew clean test --tests live.lingting.subconverter.GistTest.rules --no-build-cache
+          ./gradlew test --tests live.lingting.subconverter.GistTest.rules --no-build-cache
