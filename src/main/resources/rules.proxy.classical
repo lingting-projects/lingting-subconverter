@@ -6021,3 +6021,4 @@ IP-CIDR6,2620:119:53::53/128
 DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,paradox-interactive.com
 DOMAIN-SUFFIX,stackpath.bootstrapcdn.com
+DOMAIN-SUFFIX,gstatic.com

@@ -184,7 +184,8 @@ DOMAIN,dl.l.google.com
 DOMAIN-SUFFIX,gvt0.com
 DOMAIN-SUFFIX,gvt1.com
 DOMAIN-SUFFIX,gvt3.com
-DOMAIN-SUFFIX,gstatic.com
+DOMAIN,www.gstatic.com
+DOMAIN,fonts.gstatic.com
 DOMAIN,eco-push-api-client.meiqia.com
 DOMAIN,errlog.umeng.com
 DOMAIN,fairplay.l.qq.com
