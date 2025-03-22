@@ -5984,6 +5984,7 @@ DOMAIN-KEYWORD,youtube
 DOMAIN-SUFFIX,steamcommunity.com
 DOMAIN,store.steampowered.com
 DOMAIN,api.steampowered.com
+DOMAIN-SUFFIX,steamstatic.com
 DOMAIN,connect.epicgames.dev
 DOMAIN,static-assets-prod.unrealengine.com
 DOMAIN-SUFFIX,xnxx-cdn.com
