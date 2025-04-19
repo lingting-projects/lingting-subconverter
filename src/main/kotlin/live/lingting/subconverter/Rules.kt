@@ -8,7 +8,10 @@ import java.util.function.BiConsumer
  * @author lingting 2024-05-29 22:18
  */
 @SuppressWarnings("kotlin:S6511")
-class Rules(rules: List<String>) {
+class Rules(
+    val source: String,
+    rules: List<String> = source.lines()
+) {
     private val log = LoggerFactory.getLogger(javaClass)
 
     private val types: Array<String>
@@ -19,11 +22,13 @@ class Rules(rules: List<String>) {
     private val nonIp: Array<String>;
 
     companion object {
+
         fun ofResource(resource: String): Rules {
             val path = if (resource.startsWith("/")) resource else "/$resource"
             val string = Rules::class.java.getResource(path)?.readText() ?: ""
-            return Rules(string.lines())
+            return Rules(string)
         }
+
     }
 
     init {

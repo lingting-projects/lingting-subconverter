@@ -14,7 +14,7 @@ import java.time.Duration
 /**
  * @author lingting 2024-05-25 12:02
  */
-class Gist(private val token: String?, private val id: String) {
+class Gist(private val token: String?) {
 
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -25,7 +25,7 @@ class Gist(private val token: String?, private val id: String) {
         }
     private val lock = JavaReentrantLock()
 
-    private fun upsertGist(files: Map<String, String>) {
+    fun upsertGist(files: Map<String, String>, id: String) {
         val map = buildMap {
             put("description", "update by subconverter")
             put("files", buildMap<String, Any> {
@@ -59,7 +59,7 @@ class Gist(private val token: String?, private val id: String) {
             }
     }
 
-    fun rules() {
+    fun rules(id: String) {
         val async = Async()
 
         listOf("rules.reject", "rules.direct", "rules.proxy").forEach {
@@ -71,7 +71,7 @@ class Gist(private val token: String?, private val id: String) {
                 map["$it.sing"] = JacksonUtils.toJson(rules.sing())
                 map["$it.np.sing"] = JacksonUtils.toJson(rules.singNp())
                 map["$it.ip.sing"] = JacksonUtils.toJson(rules.singIp())
-                upsertGist(map)
+                upsertGist(map, id)
             }
         }
 

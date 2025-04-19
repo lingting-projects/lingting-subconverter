@@ -1,6 +1,9 @@
 package live.lingting.subconverter
 
+import live.lingting.framework.jackson.JacksonUtils
+import live.lingting.framework.thread.Async
 import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.slf4j.LoggerFactory
 
@@ -11,20 +14,48 @@ class GistTest {
 
     private val log = LoggerFactory.getLogger(javaClass)
 
-    private fun run(consumer: (Gist) -> Unit) {
+    private lateinit var rulesId: String
+    private lateinit var sourceId: String
+
+    private lateinit var gist: Gist
+
+    @BeforeEach
+    fun before() {
         val token = System.getenv("GIST_TOKEN")
-        val id = System.getenv("GIST_ID")
-        assertNotNull(id)
-        val gist = Gist(token, id)
-        consumer(gist)
+        rulesId = System.getenv("GIST_RULES_ID")
+        assertNotNull(rulesId)
+        sourceId = System.getenv("GIST_SOURCE_ID")
+        assertNotNull(sourceId)
+        gist = Gist(token)
     }
 
     @Test
-    fun rules() {
-        log.info("start rules.")
-        run { gist ->
-            gist.rules()
+    fun upsert() {
+
+        val async = Async()
+
+        listOf("reject", "direct", "proxy").forEach {
+            async.execute {
+
+                val rulesPrefix = "rules.$it"
+                val rules = Rules.ofResource("$rulesPrefix.classical")
+
+                val ruleMap = HashMap<String, String>()
+                ruleMap["$rulesPrefix.clash"] = Yml.dump(rules.clashClassical())
+                ruleMap["$rulesPrefix.ip.clash"] = Yml.dump(rules.clashClassicalIp())
+                ruleMap["$rulesPrefix.sing"] = JacksonUtils.toJson(rules.sing())
+                ruleMap["$rulesPrefix.np.sing"] = JacksonUtils.toJson(rules.singNp())
+                ruleMap["$rulesPrefix.ip.sing"] = JacksonUtils.toJson(rules.singIp())
+                gist.upsertGist(ruleMap, rulesId)
+
+                val sourceMap = HashMap<String, String>()
+                sourceMap[it] = rules.source
+                gist.upsertGist(sourceMap, sourceId)
+            }
         }
-        log.info("end rules.")
+
+        async.await()
     }
+
+
 }
