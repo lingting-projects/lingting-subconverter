@@ -4641,3 +4641,4 @@ PROCESS-NAME,rjwifi.exe
 PROCESS-NAME,SoftwareManager.exe
 PROCESS-NAME,parsecd.exe
 PROCESS-NAME,pservice.exe
+DOMAIN-SUFFIX,parsec.app
