@@ -4632,3 +4632,12 @@ DOMAIN-SUFFIX,akamaihd.net
 DOMAIN-SUFFIX,akamaistream.net
 DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com
 DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com
+DOMAIN-SUFFIX,edu.cn
+PROCESS-NAME,NetworkCheck.exe
+PROCESS-NAME,FrameCheck.exe
+PROCESS-NAME,suservice.exe
+PROCESS-NAME,RuijieSupplicant.exe
+PROCESS-NAME,rjwifi.exe
+PROCESS-NAME,SoftwareManager.exe
+PROCESS-NAME,parsecd.exe
+PROCESS-NAME,pservice.exe
