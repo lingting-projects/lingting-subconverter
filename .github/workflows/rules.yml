@@ -12,7 +12,8 @@ jobs:
   rules-ci:
     runs-on: ubuntu-latest
     env:
-      GIST_ID: ${{ secrets.GIST_ID }}
+      GIST_RULES_ID: ${{ secrets.GIST_RULES_ID }}
+      GIST_SOURCE_ID: ${{ secrets.GIST_SOURCE_ID }}
       GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
       TZ: Asia/Shanghai
     steps:
@@ -30,4 +31,4 @@ jobs:
       - name: Rules
         run: |
           chmod +x ./gradlew
-          ./gradlew test --tests live.lingting.subconverter.GistTest.rules --no-build-cache
+          ./gradlew test --tests live.lingting.subconverter.GistTest --no-build-cache
