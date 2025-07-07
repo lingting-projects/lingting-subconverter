@@ -1,12 +1,9 @@
 package live.lingting.subconverter
 
-import live.lingting.framework.http.HttpClient
-import live.lingting.framework.jackson.JacksonUtils
-import live.lingting.framework.lock.JavaReentrantLock
-import live.lingting.framework.thread.Async
-import okhttp3.OkHttpClient
+import com.fasterxml.jackson.databind.ObjectMapper
 import org.slf4j.LoggerFactory
 import java.net.URI
+import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse.BodyHandlers
 import java.time.Duration
@@ -18,23 +15,22 @@ class Gist(private val token: String?) {
 
     private val log = LoggerFactory.getLogger(javaClass)
 
-    private val client = HttpClient.okhttp().callTimeout(Duration.ofSeconds(10))
-        .readTimeout(Duration.ofSeconds(10)).let {
-            val builder = OkHttpClient.Builder()
-            it.build { builder }
-        }
-    private val lock = JavaReentrantLock()
+    private val mapper = ObjectMapper()
 
-    fun upsertGist(files: Map<String, String>, id: String) {
+    private val client = HttpClient.newBuilder()
+        .connectTimeout(Duration.ofSeconds(10))
+        .build()
+
+    fun upsert(id: String, key: String, value: String) {
         val map = buildMap {
-            put("description", "update by subconverter")
-            put("files", buildMap<String, Any> {
-                files.forEach { (key, value) ->
-                    put(key, mapOf("content" to value))
-                }
+            put("description", "update gist")
+            put("files", buildMap {
+                put(key, buildMap {
+                    put("content", value)
+                })
             })
         }
-        val json = JacksonUtils.toJson(map)
+        val json = toJson(map)
         val uri = URI("https://api.github.com/gists/${id}")
         HttpRequest.newBuilder()
             .method("PATCH", HttpRequest.BodyPublishers.ofString(json))
@@ -48,9 +44,9 @@ class Gist(private val token: String?) {
                 }
                 it.build()
             }
-            .let { lock.getByInterruptibly { client.request(it, BodyHandlers.ofString()) } }
+            .let { client.send(it, BodyHandlers.ofString()) }
             .let {
-                val message = "[${files.keys.joinToString(",")}] response status: ${it.statusCode()}"
+                val message = "[${key}] response status: ${it.statusCode()}"
                 if (it.statusCode() == 200) {
                     log.info(message)
                 } else {
@@ -58,5 +54,7 @@ class Gist(private val token: String?) {
                 }
             }
     }
+
+    fun toJson(any: Any): String = mapper.writeValueAsString(any)
 
 }

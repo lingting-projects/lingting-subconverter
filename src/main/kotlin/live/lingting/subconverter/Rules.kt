@@ -1,6 +1,5 @@
 package live.lingting.subconverter
 
-import live.lingting.framework.util.StringUtils
 import org.slf4j.LoggerFactory
 import java.util.function.BiConsumer
 
@@ -19,7 +18,7 @@ class Rules(
     private val domain: Array<String>
     private val other: Array<String>
     private val ip: Array<String>
-    private val nonIp: Array<String>;
+    private val nonIp: Array<String>
 
     companion object {
 
@@ -39,7 +38,7 @@ class Rules(
         val ip = HashSet<String>()
 
         rules.forEach {
-            if (!StringUtils.hasText(it)) {
+            if (it.isBlank()) {
                 return@forEach
             }
             val type = it.split(",")[0]

@@ -1,11 +1,10 @@
 package live.lingting.subconverter
 
-import live.lingting.framework.jackson.JacksonUtils
-import live.lingting.framework.thread.Async
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.slf4j.LoggerFactory
+import java.time.Duration
 
 /**
  * @author lingting 2024-05-24 18:08
@@ -26,32 +25,41 @@ class GistTest {
         gist = Gist(token)
     }
 
+    fun upsert(key: String, value: String): Thread? = Thread.ofVirtual().start {
+        try {
+            gist.upsert(gistId, key, value)
+        } catch (t: Throwable) {
+            log.error("[{}] 任务处理异常!", key, t)
+        }
+    }
+
     @Test
     fun upsert() {
-        val async = Async()
-
-        listOf("reject", "direct", "proxy").forEach {
-            async.execute {
-                val rules = Rules.ofResource("$it.classical")
-
-                val map = HashMap<String, String>()
-                map["clash.$it"] = Yml.dump(rules.clashClassical())
-                map["clash.$it.ip"] = Yml.dump(rules.clashClassicalIp())
+        val threads = listOf("reject", "direct", "proxy").map {
+            val rules = Rules.ofResource("rules.$it.classical")
+            buildList {
+                add(upsert("clash.$it", Yml.dump(rules.clashClassical())))
+                add(upsert("clash.$it.ip", Yml.dump(rules.clashClassicalIp())))
 
                 if (it == "direct") {
-                    map["sing.$it.p"] = JacksonUtils.toJson(rules.singProcessor())
-                    map["sing.$it.np"] = JacksonUtils.toJson(rules.singNonProcessor())
+                    add(upsert("sing.$it.p", gist.toJson(rules.singProcessor())))
+                    add(upsert("sing.$it.np", gist.toJson(rules.singNonProcessor())))
                 } else {
-                    map["sing.$it"] = JacksonUtils.toJson(rules.sing())
+                    add(upsert("sing.$it", gist.toJson(rules.sing())))
                 }
-                map["sing.$it.ip"] = JacksonUtils.toJson(rules.singIp())
+                add(upsert("sing.$it.ip", gist.toJson(rules.singIp())))
 
-                map[it] = rules.source
-                gist.upsertGist(map, gistId)
+                add(upsert(it, rules.source))
+            }
+        }.flatten()
+
+        for (t in threads) {
+            val join = t?.join(Duration.ofSeconds(15))
+            if (t != null && join != true) {
+                log.error("存在任务未完成被中止!")
+                t.interrupt()
             }
         }
-
-        async.await()
     }
 
 

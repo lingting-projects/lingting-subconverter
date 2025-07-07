@@ -6,10 +6,9 @@ group = "live.lingting.subconverter"
 version = "1.0-SNAPSHOT"
 
 dependencies {
-    implementation(platform("live.lingting.framework:lingting-dependencies:2024.01.24-Bata-2"))
-    implementation("live.lingting.framework:lingting-core")
-    implementation("live.lingting.framework:lingting-jackson")
-    implementation("live.lingting.framework:lingting-http")
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:3.3.6"))
+    implementation("com.fasterxml.jackson.core:jackson-core")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
     implementation("org.yaml:snakeyaml")
     implementation("org.slf4j:slf4j-api")
     implementation("ch.qos.logback:logback-classic")
@@ -29,5 +28,5 @@ tasks.compileKotlin {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
 }
