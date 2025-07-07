@@ -5,14 +5,6 @@ plugins {
 group = "live.lingting.subconverter"
 version = "1.0-SNAPSHOT"
 
-repositories {
-    mavenCentral()
-    maven {
-        name = "oss-snapshots"
-        url = uri("https://oss.sonatype.org/content/repositories/snapshots/")
-    }
-}
-
 dependencies {
     implementation(platform("live.lingting.framework:lingting-dependencies:2024.01.24-Bata-2"))
     implementation("live.lingting.framework:lingting-core")
