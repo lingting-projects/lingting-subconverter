@@ -59,23 +59,4 @@ class Gist(private val token: String?) {
             }
     }
 
-    fun rules(id: String) {
-        val async = Async()
-
-        listOf("rules.reject", "rules.direct", "rules.proxy").forEach {
-            async.execute {
-                val map = HashMap<String, String>()
-                val rules = Rules.ofResource("$it.classical")
-                map["$it.clash"] = Yml.dump(rules.clashClassical())
-                map["$it.ip.clash"] = Yml.dump(rules.clashClassicalIp())
-                map["$it.sing"] = JacksonUtils.toJson(rules.sing())
-                map["$it.np.sing"] = JacksonUtils.toJson(rules.singNp())
-                map["$it.ip.sing"] = JacksonUtils.toJson(rules.singIp())
-                upsertGist(map, id)
-            }
-        }
-
-        async.await()
-    }
-
 }

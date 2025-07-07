@@ -14,43 +14,40 @@ class GistTest {
 
     private val log = LoggerFactory.getLogger(javaClass)
 
-    private lateinit var rulesId: String
-    private lateinit var sourceId: String
+    private lateinit var gistId: String
 
     private lateinit var gist: Gist
 
     @BeforeEach
     fun before() {
         val token = System.getenv("GIST_TOKEN")
-        rulesId = System.getenv("GIST_RULES_ID")
-        assertNotNull(rulesId)
-        sourceId = System.getenv("GIST_SOURCE_ID")
-        assertNotNull(sourceId)
+        gistId = System.getenv("GIST_SOURCE_ID")
+        assertNotNull(gistId)
         gist = Gist(token)
     }
 
     @Test
     fun upsert() {
-
         val async = Async()
 
         listOf("reject", "direct", "proxy").forEach {
             async.execute {
+                val rules = Rules.ofResource("$it.classical")
 
-                val rulesPrefix = "rules.$it"
-                val rules = Rules.ofResource("$rulesPrefix.classical")
+                val map = HashMap<String, String>()
+                map["clash.$it"] = Yml.dump(rules.clashClassical())
+                map["clash.$it.ip"] = Yml.dump(rules.clashClassicalIp())
 
-                val ruleMap = HashMap<String, String>()
-                ruleMap["$rulesPrefix.clash"] = Yml.dump(rules.clashClassical())
-                ruleMap["$rulesPrefix.ip.clash"] = Yml.dump(rules.clashClassicalIp())
-                ruleMap["$rulesPrefix.sing"] = JacksonUtils.toJson(rules.sing())
-                ruleMap["$rulesPrefix.np.sing"] = JacksonUtils.toJson(rules.singNp())
-                ruleMap["$rulesPrefix.ip.sing"] = JacksonUtils.toJson(rules.singIp())
-                gist.upsertGist(ruleMap, rulesId)
+                if (it == "direct") {
+                    map["sing.$it.p"] = JacksonUtils.toJson(rules.singProcessor())
+                    map["sing.$it.np"] = JacksonUtils.toJson(rules.singNonProcessor())
+                } else {
+                    map["sing.$it"] = JacksonUtils.toJson(rules.sing())
+                }
+                map["sing.$it.ip"] = JacksonUtils.toJson(rules.singIp())
 
-                val sourceMap = HashMap<String, String>()
-                sourceMap[it] = rules.source
-                gist.upsertGist(sourceMap, sourceId)
+                map[it] = rules.source
+                gist.upsertGist(map, gistId)
             }
         }
 

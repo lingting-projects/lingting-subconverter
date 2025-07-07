@@ -123,7 +123,14 @@ class Rules(
         }
     }
 
-    fun singNp(): Map<String, Any> {
+    fun singProcessor(): Map<String, Any> {
+        return buildMap {
+            put("version", 2)
+            put("rules", json(process))
+        }
+    }
+
+    fun singNonProcessor(): Map<String, Any> {
         return buildMap {
             put("version", 2)
             put("rules", json(domain + other))
