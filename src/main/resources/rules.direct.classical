@@ -13,7 +13,6 @@ DOMAIN-SUFFIX,cloudflareprod.com
 DOMAIN-SUFFIX,cloudflarestaging.com
 DOMAIN-SUFFIX,cloudflarestoragegw.com
 DOMAIN,asusrouter.com
-DOMAIN,cp.cloudflare.com
 DOMAIN,detectportal.firefox.com
 DOMAIN,instant.arubanetworks.com
 DOMAIN,router.asus.com
@@ -4548,16 +4547,13 @@ DOMAIN-SUFFIX,qn.md
 DOMAIN-SUFFIX,forgecdn.net
 DOMAIN-SUFFIX,ipinfo.io
 DOMAIN,chat.openai.com.cdn.cloudflare.net
-DOMAIN-SUFFIX,challenges.cloudflare.com
 DOMAIN-SUFFIX,trycloudflare.com
 DOMAIN-SUFFIX,pacloudflare.com
 DOMAIN-SUFFIX,cloudflare-ipfs.com
-DOMAIN-SUFFIX,cloudflare.com
 DOMAIN-SUFFIX,cloudfront.net
 DOMAIN,static.cloudflareinsights.com
 DOMAIN-SUFFIX,cloudflare-ipfs.com
 DOMAIN-SUFFIX,cloudflare-quic.com
-DOMAIN-SUFFIX,cloudflare.com
 DOMAIN-SUFFIX,cloudflare.net
 DOMAIN-SUFFIX,cloudflare.tv
 DOMAIN-SUFFIX,cloudflareaccess.com
