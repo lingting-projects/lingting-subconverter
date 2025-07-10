@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.slf4j.LoggerFactory
 import java.time.Duration
+import kotlin.random.Random
 
 /**
  * @author lingting 2024-05-24 18:08
@@ -25,29 +26,53 @@ class GistTest {
         gist = Gist(token)
     }
 
+    val random = Random(5)
+
+    fun sleep() {
+        val i = random.nextDouble(5.0)
+        val millis = (i * 1000).toLong()
+        Thread.sleep(millis)
+    }
+
     fun upsert(key: String, value: String): Thread? = Thread.ofVirtual().start {
         try {
+            sleep()
             gist.upsert(gistId, key, value)
         } catch (t: Throwable) {
             log.error("[{}] 任务处理异常!", key, t)
         }
     }
 
+
+    fun upsert(map: Map<String, String>): Thread? = Thread.ofVirtual().start {
+        try {
+            sleep()
+            gist.upsert(gistId, map)
+        } catch (t: Throwable) {
+            log.error("[{}] 任务处理异常!", map.keys.joinToString(","), t)
+        }
+    }
+
+
     @Test
     fun upsert() {
         val threads = listOf("reject", "direct", "proxy").map {
             val rules = Rules.ofResource("rules.$it.classical")
             buildList {
-                add(upsert("clash.$it", Yml.dump(rules.clashClassical())))
-                add(upsert("clash.$it.ip", Yml.dump(rules.clashClassicalIp())))
+                add(upsert(buildMap {
+                    put("clash.$it", Yml.dump(rules.clashClassical()))
+                    put("clash.$it.ip", Yml.dump(rules.clashClassicalIp()))
+                }))
 
-                if (it == "direct") {
-                    add(upsert("sing.$it.p", gist.toJson(rules.singProcessor())))
-                    add(upsert("sing.$it.np", gist.toJson(rules.singNonProcessor())))
-                } else {
-                    add(upsert("sing.$it", gist.toJson(rules.sing())))
-                }
-                add(upsert("sing.$it.ip", gist.toJson(rules.singIp())))
+                add(upsert(buildMap {
+                    if (it == "direct") {
+                        put("sing.$it.p", gist.toJson(rules.singProcessor()))
+                        put("sing.$it.np", gist.toJson(rules.singNonProcessor()))
+                    } else {
+                        put("sing.$it", gist.toJson(rules.sing()))
+                    }
+                    put("sing.$it.ip", gist.toJson(rules.singIp()))
+                }))
 
                 add(upsert(it, rules.source))
             }

@@ -22,12 +22,21 @@ class Gist(private val token: String?) {
         .build()
 
     fun upsert(id: String, key: String, value: String) {
+        upsert(id, buildMap { put(key, value) })
+    }
+
+    fun upsert(id: String, source: Map<String, String>) {
+        if (source.isEmpty()) {
+            return
+        }
         val map = buildMap {
             put("description", "update gist")
             put("files", buildMap {
-                put(key, buildMap {
-                    put("content", value)
-                })
+                for ((k, v) in source) {
+                    put(k, buildMap {
+                        put("content", v)
+                    })
+                }
             })
         }
         val json = toJson(map)
@@ -46,7 +55,7 @@ class Gist(private val token: String?) {
             }
             .let { client.send(it, BodyHandlers.ofString()) }
             .let {
-                val message = "[${key}] response status: ${it.statusCode()}"
+                val message = "[${source.keys.joinToString(", ")}] response status: ${it.statusCode()}"
                 if (it.statusCode() == 200) {
                     log.info(message)
                 } else {
