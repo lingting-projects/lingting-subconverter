@@ -5,6 +5,15 @@ plugins {
 group = "live.lingting.subconverter"
 version = "1.0-SNAPSHOT"
 
+val profiles = project.properties["profiles"]?.toString()
+
+if (profiles == "github") {
+    println("run in github ci")
+    repositories {
+        mavenCentral()
+    }
+}
+
 dependencies {
     implementation(platform("org.springframework.boot:spring-boot-dependencies:3.3.6"))
     implementation("com.fasterxml.jackson.core:jackson-core")
