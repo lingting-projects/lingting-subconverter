@@ -4640,3 +4640,4 @@ PROCESS-NAME,pservice.exe
 DOMAIN-SUFFIX,parsec.app
 DOMAIN-SUFFIX,parsecusercontent.com
 DOMAIN-SUFFIX,go.dev
+DOMAIN-SUFFIX,cp.cloudflare.com
