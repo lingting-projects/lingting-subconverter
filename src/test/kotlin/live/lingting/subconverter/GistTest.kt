@@ -57,8 +57,8 @@ class GistTest {
     @Test
     fun upsert() {
         val threads = listOf("reject", "direct", "proxy").map {
-            val rules = Rules.ofResource("rules.$it.classical")
             buildList {
+                val rules = Rules.ofResource("rules.$it.classical")
                 add(upsert(buildMap {
                     put("clash.$it", Yml.dump(rules.clashClassical()))
                     put("clash.$it.ip", Yml.dump(rules.clashClassicalIp()))

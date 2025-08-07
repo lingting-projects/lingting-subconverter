@@ -25,7 +25,8 @@ class Rules(
         fun ofResource(resource: String): Rules {
             val path = if (resource.startsWith("/")) resource else "/$resource"
             val string = Rules::class.java.getResource(path)?.readText() ?: ""
-            return Rules(string)
+            val source = string.lines().toSet().sorted().joinToString("\n")
+            return Rules(source)
         }
 
     }
