@@ -4533,7 +4533,6 @@ DOMAIN-SUFFIX,chatglm.cn
 PROCESS-NAME,kleopatra.exe
 PROCESS-NAME,OmenCommandCenterBackground.exe
 PROCESS-NAME,HP.Omen.OmenCommandCenter.exe
-DST-PORT,22
 DOMAIN-SUFFIX,modrinth.com
 DOMAIN-SUFFIX,fabricmc.net
 DOMAIN-SUFFIX,runelite.net
