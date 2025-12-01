@@ -6026,3 +6026,6 @@ DOMAIN-SUFFIX,gstatic.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,sagernet.org
+DOMAIN,www.gstatic.com
+DOMAIN,fonts.gstatic.com
+DOMAIN-SUFFIX,connectivitycheck.gstatic.com
