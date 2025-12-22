@@ -6029,3 +6029,5 @@ DOMAIN-SUFFIX,sagernet.org
 DOMAIN,www.gstatic.com
 DOMAIN,fonts.gstatic.com
 DOMAIN-SUFFIX,connectivitycheck.gstatic.com
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,mcp.github.com
