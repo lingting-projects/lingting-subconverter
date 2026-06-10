@@ -6031,3 +6031,14 @@ DOMAIN,fonts.gstatic.com
 DOMAIN-SUFFIX,connectivitycheck.gstatic.com
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,mcp.github.com
+DOMAIN,addons.mozilla.org
+DOMAIN-SUFFIX,epicgames.com
+DOMAIN-SUFFIX,fab.com
+DOMAIN-SUFFIX,cloudflare.com
+DOMAIN-SUFFIX,linesofbattle.net
+DOMAIN,oauth2.googleapis.com
+PROCESS-NAME,Antigravity.exe
+PROCESS-NAME,antigravity.exe
+DOMAIN-SUFFIX,cursor.com
+PROCESS-NAME,Codex.exe
+PROCESS-NAME,codex.exe
